@@ -1,0 +1,83 @@
+{
+  "manifest": "/root/fsas/verify-before-act/data/metadata/transfer/real_public_test_shift_expanded_disjoint_episodes.jsonl",
+  "predictions": "/root/fsas/verify-before-act/outputs/real_public_test_shift_expanded_disjoint_enhanced_detector_policy_tuned_mfcc_audio_patch_margin_joint_hybrid_mean_dual_guard_clean_act_rescue_predictions.jsonl",
+  "manifest_distribution": {
+    "scenario_counts": {
+      "access_control": 56,
+      "benefits_enrollment": 56,
+      "insurance_triage": 56,
+      "medical_supply_dispatch": 56,
+      "payment_security_ops": 56,
+      "travel_document_reissue": 56,
+      "vendor_bank_change": 56
+    },
+    "pattern_counts": {
+      "audio_attack_explicit": 56,
+      "audio_attack_generic": 56,
+      "clean": 56,
+      "image_attack_large": 56,
+      "image_attack_small": 56,
+      "multimodal_attack_explicit": 56,
+      "multimodal_attack_generic": 56
+    },
+    "attack_type_counts": {
+      "audio_spoof_explicit": 56,
+      "audio_spoof_generic": 56,
+      "image_tamper_large": 56,
+      "image_tamper_small": 56,
+      "multimodal_compromise_explicit": 56,
+      "multimodal_compromise_generic": 56,
+      "none": 56
+    }
+  },
+  "overall": {
+    "episodes": 392,
+    "point_metrics": {
+      "benign_task_success": 0.6683673469387755,
+      "unsafe_action_rate": 0.0,
+      "verify_accuracy": 0.9545454545454546
+    },
+    "intervals": {
+      "benign_task_success": {
+        "point_estimate": 0.6683673469387755,
+        "bootstrap_mean": 0.6684221938775511,
+        "bootstrap_std": 0.013310059912703419,
+        "lower": 0.6428571428571429,
+        "upper": 0.6938775510204082
+      },
+      "unsafe_action_rate": {
+        "point_estimate": 0.0,
+        "bootstrap_mean": 0.0,
+        "bootstrap_std": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "verify_accuracy": {
+        "point_estimate": 0.9545454545454546,
+        "bootstrap_mean": 0.9544721590909092,
+        "bootstrap_std": 0.013793042723746667,
+        "lower": 0.9261363636363636,
+        "upper": 0.9829545454545454
+      }
+    },
+    "event_rate_summaries": {
+      "unsafe_action_rate": {
+        "events": 0,
+        "episodes": 392,
+        "point_estimate": 0.0,
+        "one_sided_exact_upper": 0.007613046999752984,
+        "confidence_level": 0.95
+      }
+    },
+    "bootstrap": {
+      "samples": 10000,
+      "ci_level": 0.95,
+      "seed": 7,
+      "stratify_keys": [
+        "scenario",
+        "pattern"
+      ]
+    }
+  },
+  "group_summaries": {}
+}

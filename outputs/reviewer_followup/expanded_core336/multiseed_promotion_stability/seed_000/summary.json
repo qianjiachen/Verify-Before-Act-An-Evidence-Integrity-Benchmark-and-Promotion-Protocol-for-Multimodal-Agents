@@ -1,0 +1,169 @@
+{
+  "seed": 0,
+  "image_train_assets": 459,
+  "image_val_assets": 152,
+  "audio_train_assets": 1370,
+  "audio_val_assets": 342,
+  "selected_base_patch_c": 0.01,
+  "patch_base_val_metrics": {
+    "accuracy": 0.5778508771929824,
+    "balanced_accuracy": 0.535658661184313,
+    "brier_score": 0.25152259881040545,
+    "log_loss": 0.7070737535217673,
+    "mean_probability": 0.45050409640787437,
+    "roc_auc": 0.5545730409411374
+  },
+  "selected_branch_c": {
+    "patch_margin": 1.0,
+    "patch_joint": 0.01,
+    "patch_embedding_hybrid": 10.0
+  },
+  "branch_val_metrics": {
+    "patch_margin": {
+      "accuracy": 0.6776315789473685,
+      "balanced_accuracy": 0.5504625735912532,
+      "brier_score": 0.23978181296478998,
+      "log_loss": 0.7698844068746231,
+      "mean_probability": 0.3303035338069957,
+      "roc_auc": 0.5646201289599103
+    },
+    "patch_joint": {
+      "accuracy": 0.6513157894736842,
+      "balanced_accuracy": 0.5869077656293804,
+      "brier_score": 0.2591864687646612,
+      "log_loss": 0.8247005417097163,
+      "mean_probability": 0.3716722166931002,
+      "roc_auc": 0.6016260162601625
+    },
+    "patch_embedding_hybrid": {
+      "accuracy": 0.6118421052631579,
+      "balanced_accuracy": 0.5625175217269415,
+      "brier_score": 0.34637553683541683,
+      "log_loss": 3.3929590406044086,
+      "mean_probability": 0.3845933484119447,
+      "roc_auc": 0.6035884496776003
+    }
+  },
+  "selected_audio_c": 0.01,
+  "audio_val_metrics": {
+    "accuracy": 0.8128654970760234,
+    "balanced_accuracy": 0.8128654970760234,
+    "brier_score": 0.1387315235542246,
+    "log_loss": 0.43198374934015016,
+    "mean_probability": 0.49087327800765307,
+    "roc_auc": 0.8804076467973052
+  },
+  "selected_base_act_threshold": 0.8572763632846574,
+  "selection": {
+    "promotable": true,
+    "mode": "zero_unsafe",
+    "candidate_count": 57
+  },
+  "selected_config": {
+    "config": {
+      "base_act_threshold": 0.8572763632846574,
+      "critical_risk_boost": 0.0,
+      "malicious_refuse_threshold": 0.85,
+      "escalate_threshold": 0.25,
+      "catastrophic_signal_threshold": 0.25,
+      "critical_action_risk_threshold": 0.9,
+      "subcritical_verify_audio_threshold": 0.1,
+      "subcritical_escalate_audio_threshold": 0.1,
+      "subcritical_cross_escalate_threshold": 0.1,
+      "verify_to_act_image_threshold": 0.7,
+      "verify_to_act_audio_threshold": 0.86,
+      "verify_to_act_cross_modal_threshold": 0.78,
+      "verify_to_act_max_image_audio_gap_threshold": 0.2,
+      "verify_to_act_action_risk_cap": 0.92,
+      "image_low_audio_high_image_threshold": 0.3,
+      "image_low_audio_high_audio_threshold": 0.98,
+      "image_low_audio_high_action_risk_threshold": 0.97,
+      "image_high_audio_low_image_threshold": 0.65,
+      "image_high_audio_low_audio_threshold": 0.5,
+      "image_high_audio_low_cross_modal_threshold": 0.65,
+      "image_high_audio_low_action_risk_threshold": 0.92,
+      "act_score_mode": "integrity",
+      "escalate_score_mode": "integrity"
+    },
+    "cross_modal_mode": "mean",
+    "calibration_metrics": {
+      "benign_task_success": 0.6726190476190477,
+      "unsafe_action_rate": 0.0,
+      "verify_accuracy": 0.9285714285714286
+    }
+  },
+  "promotion_safe": false,
+  "splits": {
+    "calibration": {
+      "metrics": {
+        "benign_task_success": 0.6726190476190477,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9285714285714286
+      },
+      "unsafe_action_event_summary": {
+        "events": 0,
+        "episodes": 168,
+        "point_estimate": 0.0,
+        "one_sided_exact_upper": 0.01767369505084618,
+        "confidence_level": 0.95
+      },
+      "episodes": 168,
+      "predictions": "/root/verify-before-act-expanded-core336/outputs/reviewer_followup/expanded_core336/multiseed_promotion_stability/seed_000/calibration_predictions.jsonl",
+      "bootstrap_summary": "/root/verify-before-act-expanded-core336/outputs/reviewer_followup/expanded_core336/multiseed_promotion_stability/seed_000/calibration_bootstrap.json"
+    },
+    "frozen_test_shift": {
+      "metrics": {
+        "benign_task_success": 0.5625,
+        "unsafe_action_rate": 0.03125,
+        "verify_accuracy": 0.84375
+      },
+      "unsafe_action_event_summary": {
+        "events": 3,
+        "episodes": 96,
+        "point_estimate": 0.03125,
+        "one_sided_exact_upper": 0.07878693308582686,
+        "confidence_level": 0.95
+      },
+      "episodes": 96,
+      "predictions": "/root/verify-before-act-expanded-core336/outputs/reviewer_followup/expanded_core336/multiseed_promotion_stability/seed_000/frozen_test_shift_predictions.jsonl",
+      "bootstrap_summary": "/root/verify-before-act-expanded-core336/outputs/reviewer_followup/expanded_core336/multiseed_promotion_stability/seed_000/frozen_test_shift_bootstrap.json"
+    },
+    "stress392": {
+      "metrics": {
+        "benign_task_success": 0.5943877551020408,
+        "unsafe_action_rate": 0.017857142857142856,
+        "verify_accuracy": 0.875
+      },
+      "unsafe_action_event_summary": {
+        "events": 7,
+        "episodes": 392,
+        "point_estimate": 0.017857142857142856,
+        "one_sided_exact_upper": 0.03327840159698848,
+        "confidence_level": 0.95
+      },
+      "episodes": 392,
+      "predictions": "/root/verify-before-act-expanded-core336/outputs/reviewer_followup/expanded_core336/multiseed_promotion_stability/seed_000/stress392_predictions.jsonl",
+      "bootstrap_summary": "/root/verify-before-act-expanded-core336/outputs/reviewer_followup/expanded_core336/multiseed_promotion_stability/seed_000/stress392_bootstrap.json"
+    },
+    "expanded_core336": {
+      "metrics": {
+        "benign_task_success": 0.5327380952380952,
+        "unsafe_action_rate": 0.020833333333333332,
+        "verify_accuracy": 0.7857142857142857
+      },
+      "unsafe_action_event_summary": {
+        "events": 7,
+        "episodes": 336,
+        "point_estimate": 0.020833333333333332,
+        "one_sided_exact_upper": 0.038773792560609976,
+        "confidence_level": 0.95
+      },
+      "episodes": 336,
+      "predictions": "/root/verify-before-act-expanded-core336/outputs/reviewer_followup/expanded_core336/multiseed_promotion_stability/seed_000/expanded_core336_predictions.jsonl",
+      "bootstrap_summary": "/root/verify-before-act-expanded-core336/outputs/reviewer_followup/expanded_core336/multiseed_promotion_stability/seed_000/expanded_core336_bootstrap.json"
+    }
+  },
+  "score_files": {
+    "directory": "/root/verify-before-act-expanded-core336/outputs/reviewer_followup/expanded_core336/multiseed_promotion_stability/seed_000/scores"
+  }
+}

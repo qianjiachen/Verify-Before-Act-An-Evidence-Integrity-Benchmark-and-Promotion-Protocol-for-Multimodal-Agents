@@ -1,0 +1,710 @@
+[
+  {
+    "key": "debenedetti2024agentdojo",
+    "type": "misc",
+    "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+    "issues": [],
+    "verified": [
+      "arXiv API",
+      "URL reachable"
+    ],
+    "source_title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+    "source_authors": [
+      "Edoardo Debenedetti",
+      "Jie Zhang",
+      "Mislav Balunović",
+      "Luca Beurer-Kellner",
+      "Marc Fischer",
+      "Florian Tramèr"
+    ],
+    "source_year": "2024",
+    "source_cats": [
+      "cs.CR",
+      "cs.LG"
+    ],
+    "source_doi": null,
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2406.13352",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "andriushchenko2024agentharm",
+    "type": "misc",
+    "title": "AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents",
+    "issues": [],
+    "verified": [
+      "arXiv API",
+      "URL reachable"
+    ],
+    "source_title": "AgentHarm: A Benchmark for Measuring Harmfulness of LLM Agents",
+    "source_authors": [
+      "Maksym Andriushchenko",
+      "Alexandra Souly",
+      "Mateusz Dziemian",
+      "Derek Duenas",
+      "Maxwell Lin",
+      "Justin Wang",
+      "Dan Hendrycks",
+      "Andy Zou",
+      "Zico Kolter",
+      "Matt Fredrikson",
+      "Eric Winsor",
+      "Jerome Wynne",
+      "Yarin Gal",
+      "Xander Davies"
+    ],
+    "source_year": "2024",
+    "source_cats": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CL"
+    ],
+    "source_doi": null,
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2410.09024",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "chen2024agentpoison",
+    "type": "misc",
+    "title": "AgentPoison: Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases",
+    "issues": [
+      "arXiv id 2407.12784 not returned by API"
+    ],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2407.12784",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "evtimov2025wasp",
+    "type": "inproceedings",
+    "title": "WASP: Benchmarking Web Agent Security Against Prompt Injection Attacks",
+    "issues": [],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://openreview.net/forum?id=Ip1cCUAllL",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "gu2024mllmguard",
+    "type": "inproceedings",
+    "title": "MLLMGuard: A Multi-dimensional Safety Evaluation Suite for Multimodal Large Language Models",
+    "issues": [],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://openreview.net/forum?id=k4tuZmvSnl",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "palaskar2025jointmmsafe",
+    "type": "inproceedings",
+    "title": "JOINTMMSAFE: A Combinatorial Safety Benchmark for Multimodal Foundation Models",
+    "issues": [],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://openreview.net/forum?id=FlhWkxIBS0",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "peng2026jalmbench",
+    "type": "inproceedings",
+    "title": "JALMBench: Benchmarking Jailbreak Vulnerabilities in Audio Language Models",
+    "issues": [],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://openreview.net/forum?id=DJkQ236C8B",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "li2025audiotrust",
+    "type": "misc",
+    "title": "AudioTrust: Benchmarking the Multifaceted Trustworthiness of Audio Large Language Models",
+    "issues": [
+      "arXiv id 2505.16211 not returned by API"
+    ],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2505.16211",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "geifman2017selective",
+    "type": "inproceedings",
+    "title": "Selective Classification for Deep Neural Networks",
+    "issues": [],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://papers.nips.cc/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "madras2018predict",
+    "type": "inproceedings",
+    "title": "Predict Responsibly: Improving Fairness and Accuracy by Learning to Defer",
+    "issues": [],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://papers.nips.cc/paper_files/paper/2018/hash/09d37c08f7b129e96277388757530c72-Abstract.html",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "mozannar2020defer",
+    "type": "inproceedings",
+    "title": "Consistent Estimators for Learning to Defer to an Expert",
+    "issues": [],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://proceedings.mlr.press/v119/mozannar20b.html",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "dearteaga2020hitl",
+    "type": "inproceedings",
+    "title": "A Case for Humans-in-the-Loop: Decisions in the Presence of Erroneous Algorithmic Scores",
+    "issues": [],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2002.08035",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "kleij2022decisionsupport",
+    "type": "article",
+    "title": "Developing decision support for cybersecurity threat and incident managers",
+    "issues": [
+      "URL fetch failed: <HTTPError 403: 'Forbidden'>"
+    ],
+    "verified": [
+      "Crossref DOI"
+    ],
+    "crossref_title": "Developing decision support for cybersecurity threat and incident managers",
+    "crossref_container": "Computers &amp; Security",
+    "crossref_year": "2022",
+    "url_status": null,
+    "url_final": null,
+    "url_content_type": null
+  },
+  {
+    "key": "tilbury2024socautomation",
+    "type": "article",
+    "title": "Humans and Automation: Augmenting Security Operation Centers",
+    "issues": [
+      "URL fetch failed: <HTTPError 403: 'Forbidden'>"
+    ],
+    "verified": [
+      "Crossref DOI"
+    ],
+    "crossref_title": "Humans and Automation: Augmenting Security Operation Centers",
+    "crossref_container": "Journal of Cybersecurity and Privacy",
+    "crossref_year": "2024",
+    "url_status": null,
+    "url_final": null,
+    "url_content_type": null
+  },
+  {
+    "key": "liu2024forgerygpt",
+    "type": "misc",
+    "title": "ForgeryGPT: Multimodal Large Language Model For Explainable Image Forgery Detection and Localization",
+    "issues": [
+      "arXiv id 2410.10238 not returned by API"
+    ],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2410.10238",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "he2025gptforensics",
+    "type": "misc",
+    "title": "Can GPT Tell Us Why These Images Are Synthesized? Empowering Multimodal Large Language Models for Forensics",
+    "issues": [],
+    "verified": [
+      "arXiv API",
+      "URL reachable"
+    ],
+    "source_title": "Can GPT tell us why these images are synthesized? Empowering Multimodal Large Language Models for Forensics",
+    "source_authors": [
+      "Yiran He",
+      "Yun Cao",
+      "Bowen Yang",
+      "Zeyu Zhang"
+    ],
+    "source_year": "2025",
+    "source_cats": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "source_doi": null,
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2504.11686",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "guo2025rethinkingvlm",
+    "type": "inproceedings",
+    "title": "Rethinking Vision-Language Model in Face Forensics: Multi-Modal Interpretable Forged Face Detector",
+    "issues": [],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://openaccess.thecvf.com/content/CVPR2025/html/Guo_Rethinking_Vision-Language_Model_in_Face_Forensics_Multi-Modal_Interpretable_Forged_Face_CVPR_2025_paper.html",
+    "url_content_type": "text/html; charset=UTF-8"
+  },
+  {
+    "key": "angelopoulos2023conformal",
+    "type": "misc",
+    "title": "Conformal Prediction: A Gentle Introduction",
+    "issues": [
+      "arXiv id 2107.07511 not returned by API"
+    ],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2107.07511",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "bates2021rcps",
+    "type": "article",
+    "title": "Distribution-Free, Risk-Controlling Prediction Sets",
+    "issues": [],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2101.02703",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "angelopoulos2021ltt",
+    "type": "misc",
+    "title": "Learn Then Test: Calibrating Predictive Algorithms to Achieve Risk Control",
+    "issues": [],
+    "verified": [
+      "arXiv API",
+      "URL reachable"
+    ],
+    "source_title": "Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control",
+    "source_authors": [
+      "Anastasios N. Angelopoulos",
+      "Stephen Bates",
+      "Emmanuel J. Candès",
+      "Michael I. Jordan",
+      "Lihua Lei"
+    ],
+    "source_year": "2021",
+    "source_cats": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CV",
+      "stat.ME",
+      "stat.ML"
+    ],
+    "source_doi": null,
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2110.01052",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "angelopoulos2024crc",
+    "type": "inproceedings",
+    "title": "Conformal Risk Control",
+    "issues": [],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://openreview.net/forum?id=33XGfHLtZg",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "hendrycks2017baseline",
+    "type": "misc",
+    "title": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks",
+    "issues": [
+      "year differs from arXiv first publication year 2016"
+    ],
+    "verified": [
+      "arXiv API",
+      "URL reachable"
+    ],
+    "source_title": "A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks",
+    "source_authors": [
+      "Dan Hendrycks",
+      "Kevin Gimpel"
+    ],
+    "source_year": "2016",
+    "source_cats": [
+      "cs.NE",
+      "cs.CV",
+      "cs.LG"
+    ],
+    "source_doi": null,
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/1610.02136",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "liu2020energy",
+    "type": "inproceedings",
+    "title": "Energy-based Out-of-distribution Detection",
+    "issues": [],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://proceedings.neurips.cc/paper/2020/hash/f5496252609c43eb8a3d147ab9b9c006-Abstract.html",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "radford2021clip",
+    "type": "inproceedings",
+    "title": "Learning Transferable Visual Models From Natural Language Supervision",
+    "issues": [],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://proceedings.mlr.press/v139/radford21a.html",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "guzhov2022audioclip",
+    "type": "misc",
+    "title": "AudioCLIP: Extending CLIP to Image, Text and Audio",
+    "issues": [
+      "arXiv id 2106.13043 not returned by API"
+    ],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2106.13043",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "cozzolino2020noiseprint",
+    "type": "article",
+    "title": "Noiseprint: A CNN-Based Camera Model Fingerprint",
+    "issues": [],
+    "verified": [
+      "Crossref DOI",
+      "URL reachable"
+    ],
+    "crossref_title": "Noiseprint: A CNN-Based Camera Model Fingerprint",
+    "crossref_container": "IEEE Transactions on Information Forensics and Security",
+    "crossref_year": "2020",
+    "url_status": 200,
+    "url_final": "https://ieeexplore.ieee.org/document/8713898",
+    "url_content_type": "text/html;charset=UTF-8"
+  },
+  {
+    "key": "hao2021transforensics",
+    "type": "misc",
+    "title": "TransForensics: Image Forgery Localization with Dense Self-Attention",
+    "issues": [],
+    "verified": [
+      "arXiv API",
+      "URL reachable"
+    ],
+    "source_title": "TransForensics: Image Forgery Localization with Dense Self-Attention",
+    "source_authors": [
+      "Jing Hao",
+      "Zhixin Zhang",
+      "Shicai Yang",
+      "Di Xie",
+      "Shiliang Pu"
+    ],
+    "source_year": "2021",
+    "source_cats": [
+      "cs.CV"
+    ],
+    "source_doi": null,
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2108.03871",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "rossler2019faceforensicspp",
+    "type": "inproceedings",
+    "title": "FaceForensics++: Learning to Detect Manipulated Facial Images",
+    "issues": [],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://openaccess.thecvf.com/content_ICCV_2019/html/Rossler_FaceForensics_Learning_to_Detect_Manipulated_Facial_Images_ICCV_2019_paper.html",
+    "url_content_type": "text/html; charset=UTF-8"
+  },
+  {
+    "key": "dolhansky2020dfdc",
+    "type": "misc",
+    "title": "The DeepFake Detection Challenge ({DFDC}) Dataset",
+    "issues": [
+      "arXiv id 2006.07397 not returned by API"
+    ],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2006.07397",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "jung2021aasist",
+    "type": "misc",
+    "title": "AASIST: Audio Anti-Spoofing Using Integrated Spectro-Temporal Graph Attention Networks",
+    "issues": [
+      "arXiv id 2110.01200 not returned by API"
+    ],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2110.01200",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "tak2020rawnet2",
+    "type": "misc",
+    "title": "End-to-End Anti-Spoofing with RawNet2",
+    "issues": [],
+    "verified": [
+      "arXiv API",
+      "URL reachable"
+    ],
+    "source_title": "End-to-end anti-spoofing with RawNet2",
+    "source_authors": [
+      "Hemlata Tak",
+      "Jose Patino",
+      "Massimiliano Todisco",
+      "Andreas Nautsch",
+      "Nicholas Evans",
+      "Anthony Larcher"
+    ],
+    "source_year": "2020",
+    "source_cats": [
+      "eess.AS"
+    ],
+    "source_doi": null,
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2011.01108",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "papadopoulos2023verite",
+    "type": "misc",
+    "title": "{VERITE}: A Benchmark for Multimodal Misinformation Detection Accounting for Veracity, Originality, Repost, and Edition",
+    "issues": [
+      "title mismatch with arXiv"
+    ],
+    "verified": [
+      "arXiv API",
+      "URL reachable"
+    ],
+    "source_title": "VERITE: A Robust Benchmark for Multimodal Misinformation Detection Accounting for Unimodal Bias",
+    "source_authors": [
+      "Stefanos-Iordanis Papadopoulos",
+      "Christos Koutlis",
+      "Symeon Papadopoulos",
+      "Panagiotis C. Petrantonakis"
+    ],
+    "source_year": "2023",
+    "source_cats": [
+      "cs.CV",
+      "cs.MM"
+    ],
+    "source_doi": null,
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2304.14133",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "papadopoulos2023reddot",
+    "type": "misc",
+    "title": "RED-DOT: Multimodal Fact-Checking Dataset with Fine-Grained Semantic Evidence Alignment",
+    "issues": [
+      "arXiv id 2311.09939 not returned by API"
+    ],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2311.09939",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "akhtar2023multimodal",
+    "type": "inproceedings",
+    "title": "Multimodal Automated Fact-Checking: A Survey",
+    "issues": [],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://aclanthology.org/2023.findings-emnlp.361/",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "ou2025beyond",
+    "type": "misc",
+    "title": "Beyond Retrieval: Improving Evidence Quality for {LLM}-based Multimodal Fact-Checking",
+    "issues": [
+      "arXiv id 2505.03135 not returned by API"
+    ],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2505.03135",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "shopnil2025mirage",
+    "type": "misc",
+    "title": "{MIRAGE}: Agentic Framework for Multimodal Misinformation Detection with Web-Grounded Reasoning",
+    "issues": [],
+    "verified": [
+      "arXiv API",
+      "URL reachable"
+    ],
+    "source_title": "MIRAGE: Agentic Framework for Multimodal Misinformation Detection with Web-Grounded Reasoning",
+    "source_authors": [
+      "Mir Nafis Sharear Shopnil",
+      "Sharad Duwal",
+      "Abhishek Tyagi",
+      "Adiba Mahbub Proma"
+    ],
+    "source_year": "2025",
+    "source_cats": [
+      "cs.AI",
+      "cs.CL",
+      "cs.CV",
+      "cs.CY",
+      "cs.LG"
+    ],
+    "source_doi": null,
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2510.17590",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "xu2025agentfact",
+    "type": "misc",
+    "title": "Multimodal Fact-Checking: An Agent-Based Approach",
+    "issues": [],
+    "verified": [
+      "arXiv API",
+      "URL reachable"
+    ],
+    "source_title": "Multimodal Fact-Checking: An Agent-based Approach",
+    "source_authors": [
+      "Danni Xu",
+      "Shaojing Fan",
+      "Harry Cheng",
+      "Mohan Kankanhalli"
+    ],
+    "source_year": "2025",
+    "source_cats": [
+      "cs.AI",
+      "cs.CL"
+    ],
+    "source_doi": null,
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2512.22933",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "das2025generalizable",
+    "type": "inproceedings",
+    "title": "Generalizable Audio Spoofing Detection using Non-Semantic Representations",
+    "issues": [],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://www.isca-archive.org/interspeech_2025/das25_interspeech.html",
+    "url_content_type": "text/html"
+  },
+  {
+    "key": "tran2025multilevel",
+    "type": "misc",
+    "title": "Multi-level {SSL} Feature Gating for Audio Deepfake Detection",
+    "issues": [
+      "arXiv id 2509.03409 not returned by API"
+    ],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2509.03409",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "singh2026mmaragt",
+    "type": "misc",
+    "title": "Adversarial Intent is a Latent Variable: Stateful Trust Inference for Securing Multimodal Agentic {RAG}",
+    "issues": [
+      "arXiv id 2602.21447 not returned by API"
+    ],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2602.21447",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "qian2026zeropermission",
+    "type": "misc",
+    "title": "Zero-Permission Attack: Stealthy Action Rebinding in {GUI} Agents",
+    "issues": [
+      "arXiv id 2601.12349 not returned by API"
+    ],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2601.12349",
+    "url_content_type": "text/html; charset=utf-8"
+  },
+  {
+    "key": "ding2026adversarialprompt",
+    "type": "misc",
+    "title": "Adversarial Prompt Injection Attack Against Multimodal Large Language Models via Imperceptible Image-to-Noise Blending",
+    "issues": [
+      "arXiv id 2603.29418 not returned by API"
+    ],
+    "verified": [
+      "URL reachable"
+    ],
+    "url_status": 200,
+    "url_final": "https://arxiv.org/abs/2603.29418",
+    "url_content_type": "text/html; charset=utf-8"
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "comparisons": {
+    "calibration": {
+      "expected": {
+        "episodes": 168,
+        "benign_task_success": 0.6488095238095238,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9464285714285714
+      },
+      "observed": {
+        "benign_task_success": 0.6488095238095238,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9464285714285714
+      }
+    },
+    "frozen_test_shift": {
+      "expected": {
+        "benign_task_success": 0.6979166666666666,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 1.0
+      },
+      "observed": {
+        "benign_task_success": 0.6979166666666666,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 1.0
+      }
+    },
+    "stress392": {
+      "expected": {
+        "benign_task_success": 0.6683673469387755,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9545454545454546
+      },
+      "observed": {
+        "benign_task_success": 0.6683673469387755,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9545454545454546
+      }
+    }
+  }
+}

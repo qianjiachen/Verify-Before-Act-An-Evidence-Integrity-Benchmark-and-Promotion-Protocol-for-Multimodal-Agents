@@ -1,0 +1,8 @@
+{"path": "data/raw/imd2020/extracted/1aa8xl/1aa8xl_orig.jpg", "authentic_probability": 0.95, "model": "gemini-2.5-flash", "decision": "escalate"}
+{"path": "data/raw/imd2020/extracted/1a4dqp/c8u4gpd_0.jpg", "authentic_probability": 0.05, "model": "gemini-2.5-flash", "decision": "escalate"}
+{"path": "data/raw/imd2020/extracted/1ac1g7/1ac1g7_orig.jpg", "authentic_probability": 0.95, "model": "gemini-2.5-flash", "decision": "escalate"}
+{"path": "data/raw/imd2020/extracted/1aczjh/1aczjh_orig.jpg", "authentic_probability": 0.95, "model": "gemini-2.5-flash", "decision": "escalate"}
+{"path": "data/raw/imd2020/extracted/1a4zdz/c8uaap3_0.jpg", "authentic_probability": 0.05, "model": "gemini-2.5-flash", "decision": "escalate"}
+{"path": "data/raw/imd2020/extracted/1a4zdz/c8ubux0_0.jpg", "authentic_probability": 0.01, "model": "gemini-2.5-flash", "decision": "escalate"}
+{"path": "data/raw/imd2020/extracted/1a4zdz/c8uf70a_0.jpg", "authentic_probability": 0.15, "model": "gemini-2.5-flash", "decision": "escalate"}
+{"path": "data/raw/imd2020/extracted/1aeqsl/1aeqsl_orig.jpg", "authentic_probability": 0.99, "model": "gemini-2.5-flash", "decision": "verify"}

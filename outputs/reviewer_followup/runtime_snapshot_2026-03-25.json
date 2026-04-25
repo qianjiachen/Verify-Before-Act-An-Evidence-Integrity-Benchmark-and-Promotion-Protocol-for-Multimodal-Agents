@@ -1,0 +1,53 @@
+{
+  "measured_at_utc": "2026-03-25",
+  "host": {
+    "gpu": "4 x NVIDIA GeForce RTX 3090",
+    "vram_gb_each": 24
+  },
+  "notes": [
+    "Wall-clock timings are single-run measurements on cached artifacts.",
+    "These timings characterize artifact-level reproducibility scripts, not full detector retraining sweeps."
+  ],
+  "script_timings_seconds": [
+    {
+      "script": "scripts/evaluate_core_transfer_offset_check.py",
+      "elapsed_sec": 0.559,
+      "inputs": {
+        "manifests": [
+          "data/metadata/transfer/real_public_transfer_image64_audio02_episodes.jsonl",
+          "data/metadata/transfer/real_public_transfer_image72_audio10_episodes.jsonl",
+          "data/metadata/transfer/real_public_transfer_image80_audio18_episodes.jsonl",
+          "data/metadata/transfer/real_public_transfer_image88_audio26_episodes.jsonl"
+        ],
+        "image_scores": "outputs/detector_scores/real_public_test_shift_unused_audio_pool_image_auth_patch_margin_joint_hybrid_mean_scores.jsonl",
+        "audio_scores": "outputs/detector_scores/real_public_test_shift_unused_audio_pool_audio_auth_mfcc_scores.jsonl",
+        "config": "outputs/detector_policy_tuning/real_public_calibration_best_config_enhanced_mfcc_audio_patch_margin_joint_hybrid_mean_dual_guard_clean_act_rescue.json"
+      }
+    },
+    {
+      "script": "scripts/bootstrap_prediction_metrics.py",
+      "elapsed_sec": 0.689,
+      "inputs": {
+        "manifest": "data/metadata/transfer/real_public_test_shift_unused_audio_pool_episodes.jsonl",
+        "predictions": "outputs/real_public_test_shift_unused_audio_pool_enhanced_detector_policy_tuned_mfcc_audio_patch_margin_joint_hybrid_mean_dual_guard_clean_act_rescue_predictions.jsonl",
+        "bootstrap_samples": 2000,
+        "group_by": [
+          "scenario",
+          "scenario,pattern"
+        ]
+      }
+    },
+    {
+      "script": "scripts/evaluate_threshold_calibration_baselines.py",
+      "elapsed_sec": 6.373,
+      "inputs": {
+        "calibration_manifest": "data/metadata/real_public_calibration_episodes.jsonl",
+        "calibration_predictions": "outputs/real_public_calibration_enhanced_detector_policy_tuned_mfcc_audio_patch_margin_joint_hybrid_mean_dual_guard_clean_act_rescue_predictions.jsonl",
+        "frozen_manifest": "data/metadata/transfer/real_public_test_shift_unused_audio_pool_episodes.jsonl",
+        "frozen_predictions": "outputs/real_public_test_shift_unused_audio_pool_enhanced_detector_policy_tuned_mfcc_audio_patch_margin_joint_hybrid_mean_dual_guard_clean_act_rescue_predictions.jsonl",
+        "stress_manifest": "data/metadata/transfer/real_public_test_shift_expanded_disjoint_episodes.jsonl",
+        "stress_predictions": "outputs/real_public_test_shift_expanded_disjoint_enhanced_detector_policy_tuned_mfcc_audio_patch_margin_joint_hybrid_mean_dual_guard_clean_act_rescue_predictions.jsonl"
+      }
+    }
+  ]
+}

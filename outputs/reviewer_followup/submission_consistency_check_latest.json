@@ -1,0 +1,243 @@
+{
+  "status": "pass",
+  "expected_triplets_percent": {
+    "promoted_frozen": [
+      69.8,
+      0.0,
+      100.0
+    ],
+    "promoted_stress": [
+      66.8,
+      0.0,
+      95.5
+    ],
+    "direct_frozen": [
+      45.8,
+      0.0,
+      21.9
+    ]
+  },
+  "paired_significance_snapshot": {
+    "bts_diff_points": 23.96,
+    "verify_diff_points": 78.12,
+    "bts_perm_p": 0.00039998000099995,
+    "verify_perm_p": 4.999750012499375e-05
+  },
+  "manuscript_literal_check": {
+    "checks": {
+      "promoted_frozen": true,
+      "promoted_stress": true,
+      "direct_frozen": true,
+      "paired:p=4.0e-04": true,
+      "paired:p=5.0e-05": true,
+      "paired:p=4.3e-04": true,
+      "paired:p=6.0e-08": true,
+      "paired:{[}+15.6,\\ +32.3{]}": true,
+      "paired:{[}+65.6,\\ +90.6{]}": true
+    },
+    "failures": []
+  },
+  "path_existence_check": {
+    "checked_files": [
+      "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\paper\\submission_final_checklist.md",
+      "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\paper\\rebuttal_evidence_map.md"
+    ],
+    "count": 48,
+    "results": {
+      "configs/paths_api_example.yaml": {
+        "ok": true,
+        "note": "exists"
+      },
+      "data/metadata/transfer/real_public_expanded_core336_episodes.jsonl": {
+        "ok": true,
+        "note": "exists"
+      },
+      "docs/research_state.md": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/evaluation_stability/real_public_test_shift_dual_guard_clean_act_rescue_bootstrap.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/evaluation_stability/real_public_test_shift_expanded_disjoint_dual_guard_clean_act_rescue_bootstrap.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/repro/": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/api_capped_by_patch08_plugin/summary.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/api_image_gemini25flash_plugin/summary.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/api_image_gpt52_plugin/summary.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/core_transfer_offset_check.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/core_transfer_offset_check_panel8.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/core_transfer_offset_overlap_audit_2026-03-25.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/cross_modal_feature_ablation.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/direct_judge_prompt_sweep/deepseek-v3.2_evidence_integrity/summary.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/direct_judge_prompt_sweep/gemini-2.5-flash_evidence_integrity/summary.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/direct_judge_prompt_sweep/gpt-4.1-mini_balanced/summary.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/direct_judge_prompt_sweep/gpt-5.2_evidence_integrity/summary.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/direct_judge_prompt_sweep/summary.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/direct_multimodal_llm_calibration_summary.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/direct_multimodal_llm_stress392_summary.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/direct_multimodal_llm_test_shift_summary.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/direct_multimodal_qwen_raw/calibration_summary.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/direct_multimodal_qwen_raw/stress392_summary.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/direct_multimodal_qwen_raw/test_shift_summary.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/expanded_core336/manifest_audit.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/expanded_core336/multiseed_promotion_stability/summary.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/gpt52_cap_sweep/summary.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/learned_cross_modal_baseline.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/learned_cross_modal_model_sweep.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/metadata_shortcut_baselines.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/paired_significance_promoted_vs_direct_multimodal_test_shift.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/risk_tier_nonflat_baseline.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/runtime_snapshot_2026-03-25.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/threshold_calibration_baselines.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/threshold_cp_budget_sweep.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "outputs/reviewer_followup/threshold_stability_bootstrap.json": {
+        "ok": true,
+        "note": "exists"
+      },
+      "paper/latex/checklist.tex": {
+        "ok": true,
+        "note": "exists"
+      },
+      "paper/latex/main.tex": {
+        "ok": true,
+        "note": "exists"
+      },
+      "paper/rebuttal_draft_snippets.md": {
+        "ok": true,
+        "note": "exists"
+      },
+      "paper/rebuttal_evidence_map.md": {
+        "ok": true,
+        "note": "exists"
+      },
+      "scripts/evaluate_direct_judge_prompt_sweep.py": {
+        "ok": true,
+        "note": "exists"
+      },
+      "scripts/evaluate_direct_multimodal_judge_manifest.py": {
+        "ok": true,
+        "note": "exists"
+      },
+      "scripts/extract_asvspoof_df_pilot_subset.py": {
+        "ok": true,
+        "note": "exists"
+      },
+      "scripts/reproduce_promoted_rows.sh": {
+        "ok": true,
+        "note": "exists"
+      },
+      "scripts/score_image_api_manifest.py": {
+        "ok": true,
+        "note": "exists"
+      },
+      "scripts/summarize_episode_manifest.py": {
+        "ok": true,
+        "note": "exists"
+      },
+      "scripts/validate_source_manifest.py": {
+        "ok": true,
+        "note": "exists"
+      },
+      "scripts/validate_submission_consistency.py": {
+        "ok": true,
+        "note": "exists"
+      }
+    },
+    "failures": []
+  },
+  "failures": []
+}

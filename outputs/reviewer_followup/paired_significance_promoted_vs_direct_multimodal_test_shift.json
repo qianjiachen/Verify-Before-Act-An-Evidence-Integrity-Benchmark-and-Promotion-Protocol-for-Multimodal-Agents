@@ -1,0 +1,75 @@
+{
+  "manifest": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\data\\metadata\\transfer\\real_public_test_shift_unused_audio_pool_episodes.jsonl",
+  "model_a": {
+    "name": "promoted",
+    "predictions": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\repro\\frozen_promoted_predictions.jsonl",
+    "metrics": {
+      "benign_task_success": 0.6979166666666666,
+      "unsafe_action_rate": 0.0,
+      "verify_accuracy": 1.0
+    }
+  },
+  "model_b": {
+    "name": "direct_multimodal",
+    "predictions": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\reviewer_followup\\direct_multimodal_llm_test_shift_predictions.jsonl",
+    "metrics": {
+      "benign_task_success": 0.4583333333333333,
+      "unsafe_action_rate": 0.0,
+      "verify_accuracy": 0.21875
+    }
+  },
+  "paired_differences_a_minus_b": {
+    "benign_task_success": 0.23958333333333331,
+    "unsafe_action_rate": 0.0,
+    "verify_accuracy": 0.78125
+  },
+  "paired_bootstrap": {
+    "samples": 10000,
+    "seed": 7,
+    "stratify_by": [
+      "scenario",
+      "pattern"
+    ],
+    "summary": {
+      "benign_task_success": {
+        "mean": 0.23975104166666666,
+        "ci95_lower": 0.15625,
+        "ci95_upper": 0.3229166666666667
+      },
+      "unsafe_action_rate": {
+        "mean": 0.0,
+        "ci95_lower": 0.0,
+        "ci95_upper": 0.0
+      },
+      "verify_accuracy": {
+        "mean": 0.782090625,
+        "ci95_lower": 0.65625,
+        "ci95_upper": 0.90625
+      }
+    }
+  },
+  "paired_permutation_test": {
+    "samples": 20000,
+    "metric_p_two_sided": {
+      "benign_task_success": 0.00039998000099995,
+      "unsafe_action_rate": 1.0,
+      "verify_accuracy": 4.999750012499375e-05
+    }
+  },
+  "paired_exact_tests": {
+    "overall_accuracy_mcnemar": {
+      "a_only": 32,
+      "b_only": 9,
+      "discordant": 41,
+      "p_two_sided": 0.000430857042374555
+    },
+    "verify_accuracy_mcnemar": {
+      "a_only": 25,
+      "b_only": 0,
+      "discordant": 25,
+      "p_two_sided": 5.960464477539063e-08
+    }
+  },
+  "episode_count": 96,
+  "verify_episode_count": 32
+}

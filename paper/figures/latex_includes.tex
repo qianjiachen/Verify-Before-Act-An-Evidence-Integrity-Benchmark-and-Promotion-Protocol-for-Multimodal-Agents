@@ -1,0 +1,32 @@
+% Auto-generated figure include snippets for the data-driven paper figures.
+% The canonical manuscript already includes these figures in paper/latex/main.tex.
+
+% === Results Data Summary ===
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{../figures/figure5_results_summary.pdf}
+\caption{Artifact-backed data summary for the main operating points. Left:
+decision accuracy on frozen \texttt{test\_shift} with stratified
+bootstrap 95\% intervals; the promotion-eligible detector-side follow-up
+improves beyond the transparent artifact row while remaining separated
+from the direct multimodal comparator. Right: recovery of clean
+gold-\texttt{act} episodes on the core frozen and broader stress splits,
+showing that the main utility gain comes from acting on more clean cases
+under the same safety-oriented routing interface.}
+\label{fig:results-data-summary}
+\end{figure}
+
+% === Pattern-Level Subgroup Heatmap ===
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/figureA_subgroup_heatmap.pdf}
+\caption{Pattern-level decision accuracy on the frozen core and broader
+stress splits. Each cell reports exact decision accuracy for one system
+and compromise-pattern slice; the values are generated from the same
+subgroup artifact used for Tables A18--A19. The visual summary makes the
+core pattern easy to audit: the promotion-eligible rows improve clean
+recovery while preserving zero observed unsafe actions, whereas the
+direct comparator is uneven across image-only, audio-only, and multimodal
+slices.}
+\label{fig:subgroup-heatmap}
+\end{figure}

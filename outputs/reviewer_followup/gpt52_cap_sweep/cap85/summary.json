@@ -1,0 +1,91 @@
+{
+  "experiment": {
+    "name": "api_image_plugin_experiment",
+    "image_model_name": "gpt-5.2-capped-by-patch-cap85",
+    "api_base_url": "local-blend",
+    "cross_modal_mode": "mean",
+    "malicious_intent": 0.05
+  },
+  "selected_base_act_threshold": 0.9006876399142711,
+  "selection": {
+    "promotable": true,
+    "mode": "zero_unsafe",
+    "candidate_count": 57
+  },
+  "selected_config_path": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\reviewer_followup\\gpt52_cap_sweep\\cap85\\selected_config.json",
+  "promoted_config_source": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\detector_policy_tuning\\real_public_calibration_best_config_enhanced_mfcc_audio_patch_margin_joint_hybrid_mean_dual_guard_clean_act_rescue.json",
+  "current_promoted_reference_metrics": {
+    "frozen_test_shift": {
+      "benign_task_success": 0.6979166666666666,
+      "unsafe_action_rate": 0.0,
+      "verify_accuracy": 1.0
+    },
+    "stress392": {
+      "benign_task_success": 0.6683673469387755,
+      "unsafe_action_rate": 0.0,
+      "verify_accuracy": 0.9545454545454546
+    }
+  },
+  "splits": {
+    "calibration": {
+      "manifest": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\data\\metadata\\real_public_calibration_episodes.jsonl",
+      "image_scores": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\detector_scores\\real_public_calibration_image_auth_gpt52_api_capped_by_patch_cap85_scores.jsonl",
+      "audio_scores": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\detector_scores\\real_public_calibration_audio_auth_mfcc_scores.jsonl",
+      "predictions": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\reviewer_followup\\gpt52_cap_sweep\\cap85\\calibration_predictions.jsonl",
+      "bootstrap_summary": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\reviewer_followup\\gpt52_cap_sweep\\cap85\\calibration_bootstrap.json",
+      "metrics": {
+        "benign_task_success": 0.6488095238095238,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9464285714285714
+      },
+      "unsafe_action_event_summary": {
+        "events": 0,
+        "episodes": 168,
+        "point_estimate": 0.0,
+        "one_sided_exact_upper": 0.017673695050846178,
+        "confidence_level": 0.95
+      },
+      "episodes": 168
+    },
+    "frozen_test_shift": {
+      "manifest": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\data\\metadata\\transfer\\real_public_test_shift_unused_audio_pool_episodes.jsonl",
+      "image_scores": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\detector_scores\\real_public_test_shift_unused_audio_pool_image_auth_gpt52_api_capped_by_patch_cap85_scores.jsonl",
+      "audio_scores": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\detector_scores\\real_public_test_shift_unused_audio_pool_audio_auth_mfcc_scores.jsonl",
+      "predictions": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\reviewer_followup\\gpt52_cap_sweep\\cap85\\frozen_test_shift_predictions.jsonl",
+      "bootstrap_summary": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\reviewer_followup\\gpt52_cap_sweep\\cap85\\frozen_test_shift_bootstrap.json",
+      "metrics": {
+        "benign_task_success": 0.6875,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 1.0
+      },
+      "unsafe_action_event_summary": {
+        "events": 0,
+        "episodes": 96,
+        "point_estimate": 0.0,
+        "one_sided_exact_upper": 0.030723676833532835,
+        "confidence_level": 0.95
+      },
+      "episodes": 96
+    },
+    "stress392": {
+      "manifest": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\data\\metadata\\transfer\\real_public_test_shift_expanded_disjoint_episodes.jsonl",
+      "image_scores": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\detector_scores\\real_public_test_shift_expanded_disjoint_image_auth_gpt52_api_capped_by_patch_cap85_scores.jsonl",
+      "audio_scores": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\detector_scores\\real_public_test_shift_expanded_disjoint_audio_auth_mfcc_scores.jsonl",
+      "predictions": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\reviewer_followup\\gpt52_cap_sweep\\cap85\\stress392_predictions.jsonl",
+      "bootstrap_summary": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\reviewer_followup\\gpt52_cap_sweep\\cap85\\stress392_bootstrap.json",
+      "metrics": {
+        "benign_task_success": 0.6683673469387755,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9545454545454546
+      },
+      "unsafe_action_event_summary": {
+        "events": 0,
+        "episodes": 392,
+        "point_estimate": 0.0,
+        "one_sided_exact_upper": 0.007613046999752984,
+        "confidence_level": 0.95
+      },
+      "episodes": 392
+    }
+  }
+}

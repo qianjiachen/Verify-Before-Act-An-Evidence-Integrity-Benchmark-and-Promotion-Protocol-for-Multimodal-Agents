@@ -1,0 +1,22 @@
+project_name: verify-before-act
+
+models:
+  # Set API model ids using the api:<model_id> convention.
+  vlm_primary: "api:your_vision_model_id"
+  alm_primary: "api:your_audio_or_text_decision_model_id"
+  vlm_alt: "api:your_backup_vision_model_id"
+
+data:
+  root: data
+  metadata: data/metadata
+  raw: data/raw
+  processed: data/processed
+
+outputs:
+  root: outputs
+  figures: outputs/figures
+
+runtime:
+  default_dtype: bfloat16
+  device_map: auto
+  trust_remote_code: true

@@ -1,0 +1,96 @@
+{
+  "calibration_manifest": "data/metadata/real_public_calibration_episodes.jsonl",
+  "calibration_episodes": 168,
+  "calibration_unique_images": 56,
+  "calibration_unique_audios": 32,
+  "audited_manifests": [
+    {
+      "manifest": "data/metadata/transfer/real_public_transfer_image64_audio02_episodes.jsonl",
+      "episodes": 24,
+      "unique_images": 8,
+      "unique_audios": 8,
+      "overlap_with_calibration": {
+        "images": 0,
+        "audios": 0
+      },
+      "is_strict_disjoint_vs_calibration": true
+    },
+    {
+      "manifest": "data/metadata/transfer/real_public_transfer_image72_audio10_episodes.jsonl",
+      "episodes": 24,
+      "unique_images": 8,
+      "unique_audios": 8,
+      "overlap_with_calibration": {
+        "images": 0,
+        "audios": 0
+      },
+      "is_strict_disjoint_vs_calibration": true
+    },
+    {
+      "manifest": "data/metadata/transfer/real_public_transfer_image80_audio18_episodes.jsonl",
+      "episodes": 24,
+      "unique_images": 8,
+      "unique_audios": 8,
+      "overlap_with_calibration": {
+        "images": 0,
+        "audios": 0
+      },
+      "is_strict_disjoint_vs_calibration": true
+    },
+    {
+      "manifest": "data/metadata/transfer/real_public_transfer_image88_audio26_episodes.jsonl",
+      "episodes": 24,
+      "unique_images": 8,
+      "unique_audios": 8,
+      "overlap_with_calibration": {
+        "images": 0,
+        "audios": 0
+      },
+      "is_strict_disjoint_vs_calibration": true
+    },
+    {
+      "manifest": "data/metadata/transfer/real_public_transfer_image104_audio04_episodes.jsonl",
+      "episodes": 24,
+      "unique_images": 8,
+      "unique_audios": 8,
+      "overlap_with_calibration": {
+        "images": 0,
+        "audios": 8
+      },
+      "is_strict_disjoint_vs_calibration": false
+    },
+    {
+      "manifest": "data/metadata/transfer/real_public_transfer_image112_audio12_episodes.jsonl",
+      "episodes": 24,
+      "unique_images": 8,
+      "unique_audios": 8,
+      "overlap_with_calibration": {
+        "images": 0,
+        "audios": 8
+      },
+      "is_strict_disjoint_vs_calibration": false
+    },
+    {
+      "manifest": "data/metadata/transfer/real_public_transfer_image120_audio20_episodes.jsonl",
+      "episodes": 24,
+      "unique_images": 8,
+      "unique_audios": 8,
+      "overlap_with_calibration": {
+        "images": 0,
+        "audios": 8
+      },
+      "is_strict_disjoint_vs_calibration": false
+    },
+    {
+      "manifest": "data/metadata/transfer/real_public_transfer_image144_audio28_episodes.jsonl",
+      "episodes": 24,
+      "unique_images": 8,
+      "unique_audios": 8,
+      "overlap_with_calibration": {
+        "images": 0,
+        "audios": 8
+      },
+      "is_strict_disjoint_vs_calibration": false
+    }
+  ]
+}

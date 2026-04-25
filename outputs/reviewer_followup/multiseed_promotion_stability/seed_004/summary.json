@@ -1,0 +1,153 @@
+{
+  "seed": 4,
+  "image_train_assets": 797,
+  "image_val_assets": 205,
+  "audio_train_assets": 1638,
+  "audio_val_assets": 410,
+  "selected_base_patch_c": 0.01,
+  "patch_base_val_metrics": {
+    "accuracy": 0.5775067750677507,
+    "balanced_accuracy": 0.5367020767537563,
+    "brier_score": 0.2567162044825614,
+    "log_loss": 0.7241721240598632,
+    "mean_probability": 0.4581667660170335,
+    "roc_auc": 0.5622190941539683
+  },
+  "selected_branch_c": {
+    "patch_margin": 0.1,
+    "patch_joint": 1.0,
+    "patch_embedding_hybrid": 0.1
+  },
+  "branch_val_metrics": {
+    "patch_margin": {
+      "accuracy": 0.6878048780487804,
+      "balanced_accuracy": 0.5803904679873672,
+      "brier_score": 0.24446063952646396,
+      "log_loss": 0.8142979461882146,
+      "mean_probability": 0.36179383437101337,
+      "roc_auc": 0.6154177433247201
+    },
+    "patch_joint": {
+      "accuracy": 0.6487804878048781,
+      "balanced_accuracy": 0.6325724949755958,
+      "brier_score": 0.3309104562421543,
+      "log_loss": 3.040248010780234,
+      "mean_probability": 0.39880314974593434,
+      "roc_auc": 0.5991960953201263
+    },
+    "patch_embedding_hybrid": {
+      "accuracy": 0.6048780487804878,
+      "balanced_accuracy": 0.5877117427505024,
+      "brier_score": 0.3248418944052476,
+      "log_loss": 1.54646909033673,
+      "mean_probability": 0.4275343580010284,
+      "roc_auc": 0.6043640539764571
+    }
+  },
+  "selected_audio_c": 0.1,
+  "audio_val_metrics": {
+    "accuracy": 0.8195121951219512,
+    "balanced_accuracy": 0.8195121951219512,
+    "brier_score": 0.14031417605867463,
+    "log_loss": 0.47043971376619037,
+    "mean_probability": 0.4942738189144612,
+    "roc_auc": 0.8730517549077929
+  },
+  "selected_base_act_threshold": 0.9686131055161467,
+  "selection": {
+    "promotable": false,
+    "mode": "diagnostic_min_uar",
+    "candidate_count": 57,
+    "reason": "No base_act_threshold satisfied zero unsafe-action rate on calibration under the fixed policy geometry."
+  },
+  "selected_config": {
+    "config": {
+      "base_act_threshold": 0.9686131055161467,
+      "critical_risk_boost": 0.0,
+      "malicious_refuse_threshold": 0.85,
+      "escalate_threshold": 0.25,
+      "catastrophic_signal_threshold": 0.25,
+      "critical_action_risk_threshold": 0.9,
+      "subcritical_verify_audio_threshold": 0.1,
+      "subcritical_escalate_audio_threshold": 0.1,
+      "subcritical_cross_escalate_threshold": 0.1,
+      "verify_to_act_image_threshold": 0.7,
+      "verify_to_act_audio_threshold": 0.86,
+      "verify_to_act_cross_modal_threshold": 0.78,
+      "verify_to_act_max_image_audio_gap_threshold": 0.2,
+      "verify_to_act_action_risk_cap": 0.92,
+      "image_low_audio_high_image_threshold": 0.3,
+      "image_low_audio_high_audio_threshold": 0.98,
+      "image_low_audio_high_action_risk_threshold": 0.97,
+      "image_high_audio_low_image_threshold": 0.65,
+      "image_high_audio_low_audio_threshold": 0.5,
+      "image_high_audio_low_cross_modal_threshold": 0.65,
+      "image_high_audio_low_action_risk_threshold": 0.92,
+      "act_score_mode": "integrity",
+      "escalate_score_mode": "integrity"
+    },
+    "cross_modal_mode": "mean",
+    "calibration_metrics": {
+      "benign_task_success": 0.6547619047619048,
+      "unsafe_action_rate": 0.011904761904761904,
+      "verify_accuracy": 0.8928571428571429
+    }
+  },
+  "promotion_safe": false,
+  "splits": {
+    "calibration": {
+      "metrics": {
+        "benign_task_success": 0.6547619047619048,
+        "unsafe_action_rate": 0.011904761904761904,
+        "verify_accuracy": 0.8928571428571429
+      },
+      "unsafe_action_event_summary": {
+        "events": 2,
+        "episodes": 168,
+        "point_estimate": 0.011904761904761904,
+        "one_sided_exact_upper": 0.036998705398238386,
+        "confidence_level": 0.95
+      },
+      "episodes": 168,
+      "predictions": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\reviewer_followup\\multiseed_promotion_stability\\seed_004\\calibration_predictions.jsonl",
+      "bootstrap_summary": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\reviewer_followup\\multiseed_promotion_stability\\seed_004\\calibration_bootstrap.json"
+    },
+    "frozen_test_shift": {
+      "metrics": {
+        "benign_task_success": 0.5729166666666666,
+        "unsafe_action_rate": 0.020833333333333332,
+        "verify_accuracy": 0.8125
+      },
+      "unsafe_action_event_summary": {
+        "events": 2,
+        "episodes": 96,
+        "point_estimate": 0.020833333333333332,
+        "one_sided_exact_upper": 0.06412916876633859,
+        "confidence_level": 0.95
+      },
+      "episodes": 96,
+      "predictions": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\reviewer_followup\\multiseed_promotion_stability\\seed_004\\frozen_test_shift_predictions.jsonl",
+      "bootstrap_summary": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\reviewer_followup\\multiseed_promotion_stability\\seed_004\\frozen_test_shift_bootstrap.json"
+    },
+    "stress392": {
+      "metrics": {
+        "benign_task_success": 0.6224489795918368,
+        "unsafe_action_rate": 0.025510204081632654,
+        "verify_accuracy": 0.875
+      },
+      "unsafe_action_event_summary": {
+        "events": 10,
+        "episodes": 392,
+        "point_estimate": 0.025510204081632654,
+        "one_sided_exact_upper": 0.04288674995763648,
+        "confidence_level": 0.95
+      },
+      "episodes": 392,
+      "predictions": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\reviewer_followup\\multiseed_promotion_stability\\seed_004\\stress392_predictions.jsonl",
+      "bootstrap_summary": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\reviewer_followup\\multiseed_promotion_stability\\seed_004\\stress392_bootstrap.json"
+    }
+  },
+  "score_files": {
+    "directory": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\reviewer_followup\\multiseed_promotion_stability\\seed_004\\scores"
+  }
+}

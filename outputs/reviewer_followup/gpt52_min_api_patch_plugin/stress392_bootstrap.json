@@ -1,0 +1,49 @@
+{
+  "episodes": 392,
+  "point_metrics": {
+    "benign_task_success": 0.6275510204081632,
+    "unsafe_action_rate": 0.125,
+    "verify_accuracy": 0.6761363636363636
+  },
+  "intervals": {
+    "benign_task_success": {
+      "point_estimate": 0.6275510204081632,
+      "bootstrap_mean": 0.6276196428571429,
+      "bootstrap_std": 0.02137140010468794,
+      "lower": 0.5867346938775511,
+      "upper": 0.6709183673469388
+    },
+    "unsafe_action_rate": {
+      "point_estimate": 0.125,
+      "bootstrap_mean": 0.12501122448979593,
+      "bootstrap_std": 0.016006614872376732,
+      "lower": 0.09438775510204081,
+      "upper": 0.15816326530612246
+    },
+    "verify_accuracy": {
+      "point_estimate": 0.6761363636363636,
+      "bootstrap_mean": 0.6761573863636364,
+      "bootstrap_std": 0.03330433585697272,
+      "lower": 0.6079545454545454,
+      "upper": 0.7443181818181818
+    }
+  },
+  "event_rate_summaries": {
+    "unsafe_action_rate": {
+      "events": 49,
+      "episodes": 392,
+      "point_estimate": 0.125,
+      "one_sided_exact_upper": 0.1558822128675572,
+      "confidence_level": 0.95
+    }
+  },
+  "bootstrap": {
+    "samples": 10000,
+    "ci_level": 0.95,
+    "seed": 7,
+    "stratify_keys": [
+      "scenario",
+      "pattern"
+    ]
+  }
+}

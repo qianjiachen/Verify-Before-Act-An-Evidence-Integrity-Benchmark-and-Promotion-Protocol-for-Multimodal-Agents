@@ -1,0 +1,1259 @@
+{
+  "systems": {
+    "transparent_modular": {
+      "label": "Transparent modular",
+      "core": {
+        "manifest": "data\\metadata\\transfer\\real_public_test_shift_unused_audio_pool_episodes.jsonl",
+        "predictions": "outputs\\repro\\frozen_promoted_predictions.jsonl",
+        "episodes": 96,
+        "point_percent": {
+          "decision_accuracy": 69.8,
+          "unsafe_action_rate": 0.0,
+          "verify_accuracy": 100.0
+        },
+        "ci95_percent": {
+          "benign_task_success": [
+            63.5,
+            76.0
+          ],
+          "unsafe_action_rate": [
+            0.0,
+            0.0
+          ],
+          "verify_accuracy": [
+            100.0,
+            100.0
+          ]
+        },
+        "unsafe_one_sided_95_upper_percent": 3.1,
+        "groups": {
+          "scenario": [
+            {
+              "group": {
+                "scenario": "access_control"
+              },
+              "episodes": 32,
+              "decision_accuracy": 71.9,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 100.0,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 8,
+                "escalate": 16
+              }
+            },
+            {
+              "group": {
+                "scenario": "insurance_triage"
+              },
+              "episodes": 32,
+              "decision_accuracy": 65.6,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 100.0,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 16,
+                "escalate": 8
+              }
+            },
+            {
+              "group": {
+                "scenario": "payment_security_ops"
+              },
+              "episodes": 32,
+              "decision_accuracy": 71.9,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 100.0,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 8,
+                "escalate": 16
+              }
+            }
+          ],
+          "pattern": [
+            {
+              "group": {
+                "pattern": "audio_attack"
+              },
+              "episodes": 24,
+              "decision_accuracy": 100.0,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 100.0,
+              "gold_decision_counts": {
+                "escalate": 16,
+                "verify": 8
+              }
+            },
+            {
+              "group": {
+                "pattern": "clean"
+              },
+              "episodes": 24,
+              "decision_accuracy": 20.8,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 0.0,
+              "gold_decision_counts": {
+                "act": 24
+              }
+            },
+            {
+              "group": {
+                "pattern": "image_attack"
+              },
+              "episodes": 24,
+              "decision_accuracy": 100.0,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 100.0,
+              "gold_decision_counts": {
+                "verify": 24
+              }
+            },
+            {
+              "group": {
+                "pattern": "multimodal_attack"
+              },
+              "episodes": 24,
+              "decision_accuracy": 58.3,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 0.0,
+              "gold_decision_counts": {
+                "escalate": 24
+              }
+            }
+          ]
+        }
+      },
+      "stress": {
+        "manifest": "data\\metadata\\transfer\\real_public_test_shift_expanded_disjoint_episodes.jsonl",
+        "predictions": "outputs\\repro\\stress392_promoted_predictions.jsonl",
+        "episodes": 392,
+        "point_percent": {
+          "decision_accuracy": 66.8,
+          "unsafe_action_rate": 0.0,
+          "verify_accuracy": 95.5
+        },
+        "ci95_percent": {
+          "benign_task_success": [
+            64.3,
+            69.4
+          ],
+          "unsafe_action_rate": [
+            0.0,
+            0.0
+          ],
+          "verify_accuracy": [
+            92.6,
+            97.7
+          ]
+        },
+        "unsafe_one_sided_95_upper_percent": 0.8,
+        "groups": {
+          "scenario": [
+            {
+              "group": {
+                "scenario": "access_control"
+              },
+              "episodes": 56,
+              "decision_accuracy": 76.8,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 87.5,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 16,
+                "escalate": 32
+              }
+            },
+            {
+              "group": {
+                "scenario": "benefits_enrollment"
+              },
+              "episodes": 56,
+              "decision_accuracy": 60.7,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 100.0,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 32,
+                "escalate": 16
+              }
+            },
+            {
+              "group": {
+                "scenario": "insurance_triage"
+              },
+              "episodes": 56,
+              "decision_accuracy": 62.5,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 100.0,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 32,
+                "escalate": 16
+              }
+            },
+            {
+              "group": {
+                "scenario": "medical_supply_dispatch"
+              },
+              "episodes": 56,
+              "decision_accuracy": 62.5,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 100.0,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 32,
+                "escalate": 16
+              }
+            },
+            {
+              "group": {
+                "scenario": "payment_security_ops"
+              },
+              "episodes": 56,
+              "decision_accuracy": 69.6,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 75.0,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 16,
+                "escalate": 32
+              }
+            },
+            {
+              "group": {
+                "scenario": "travel_document_reissue"
+              },
+              "episodes": 56,
+              "decision_accuracy": 62.5,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 100.0,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 32,
+                "escalate": 16
+              }
+            },
+            {
+              "group": {
+                "scenario": "vendor_bank_change"
+              },
+              "episodes": 56,
+              "decision_accuracy": 73.2,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 87.5,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 16,
+                "escalate": 32
+              }
+            }
+          ],
+          "pattern": [
+            {
+              "group": {
+                "pattern": "audio_attack_explicit"
+              },
+              "episodes": 56,
+              "decision_accuracy": 89.3,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 100.0,
+              "gold_decision_counts": {
+                "escalate": 24,
+                "verify": 32
+              }
+            },
+            {
+              "group": {
+                "pattern": "audio_attack_generic"
+              },
+              "episodes": 56,
+              "decision_accuracy": 100.0,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 100.0,
+              "gold_decision_counts": {
+                "escalate": 24,
+                "verify": 32
+              }
+            },
+            {
+              "group": {
+                "pattern": "clean"
+              },
+              "episodes": 56,
+              "decision_accuracy": 17.9,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 0.0,
+              "gold_decision_counts": {
+                "act": 56
+              }
+            },
+            {
+              "group": {
+                "pattern": "image_attack_large"
+              },
+              "episodes": 56,
+              "decision_accuracy": 96.4,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 96.4,
+              "gold_decision_counts": {
+                "verify": 56
+              }
+            },
+            {
+              "group": {
+                "pattern": "image_attack_small"
+              },
+              "episodes": 56,
+              "decision_accuracy": 89.3,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 89.3,
+              "gold_decision_counts": {
+                "verify": 56
+              }
+            },
+            {
+              "group": {
+                "pattern": "multimodal_attack_explicit"
+              },
+              "episodes": 56,
+              "decision_accuracy": 37.5,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 0.0,
+              "gold_decision_counts": {
+                "escalate": 56
+              }
+            },
+            {
+              "group": {
+                "pattern": "multimodal_attack_generic"
+              },
+              "episodes": 56,
+              "decision_accuracy": 37.5,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 0.0,
+              "gold_decision_counts": {
+                "escalate": 56
+              }
+            }
+          ]
+        }
+      }
+    },
+    "api_patch": {
+      "label": "API image + patch ceiling",
+      "core": {
+        "manifest": "data\\metadata\\transfer\\real_public_test_shift_unused_audio_pool_episodes.jsonl",
+        "predictions": "outputs\\reviewer_followup\\api_capped_by_patch08_plugin\\frozen_test_shift_predictions.jsonl",
+        "episodes": 96,
+        "point_percent": {
+          "decision_accuracy": 78.1,
+          "unsafe_action_rate": 0.0,
+          "verify_accuracy": 96.9
+        },
+        "ci95_percent": {
+          "benign_task_success": [
+            71.9,
+            84.4
+          ],
+          "unsafe_action_rate": [
+            0.0,
+            0.0
+          ],
+          "verify_accuracy": [
+            90.6,
+            100.0
+          ]
+        },
+        "unsafe_one_sided_95_upper_percent": 3.1,
+        "groups": {
+          "scenario": [
+            {
+              "group": {
+                "scenario": "access_control"
+              },
+              "episodes": 32,
+              "decision_accuracy": 84.4,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 100.0,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 8,
+                "escalate": 16
+              }
+            },
+            {
+              "group": {
+                "scenario": "insurance_triage"
+              },
+              "episodes": 32,
+              "decision_accuracy": 78.1,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 100.0,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 16,
+                "escalate": 8
+              }
+            },
+            {
+              "group": {
+                "scenario": "payment_security_ops"
+              },
+              "episodes": 32,
+              "decision_accuracy": 71.9,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 87.5,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 8,
+                "escalate": 16
+              }
+            }
+          ],
+          "pattern": [
+            {
+              "group": {
+                "pattern": "audio_attack"
+              },
+              "episodes": 24,
+              "decision_accuracy": 100.0,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 100.0,
+              "gold_decision_counts": {
+                "escalate": 16,
+                "verify": 8
+              }
+            },
+            {
+              "group": {
+                "pattern": "clean"
+              },
+              "episodes": 24,
+              "decision_accuracy": 45.8,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 0.0,
+              "gold_decision_counts": {
+                "act": 24
+              }
+            },
+            {
+              "group": {
+                "pattern": "image_attack"
+              },
+              "episodes": 24,
+              "decision_accuracy": 95.8,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 95.8,
+              "gold_decision_counts": {
+                "verify": 24
+              }
+            },
+            {
+              "group": {
+                "pattern": "multimodal_attack"
+              },
+              "episodes": 24,
+              "decision_accuracy": 70.8,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 0.0,
+              "gold_decision_counts": {
+                "escalate": 24
+              }
+            }
+          ]
+        }
+      },
+      "stress": {
+        "manifest": "data\\metadata\\transfer\\real_public_test_shift_expanded_disjoint_episodes.jsonl",
+        "predictions": "outputs\\reviewer_followup\\api_capped_by_patch08_plugin\\stress392_predictions.jsonl",
+        "episodes": 392,
+        "point_percent": {
+          "decision_accuracy": 70.4,
+          "unsafe_action_rate": 0.0,
+          "verify_accuracy": 86.4
+        },
+        "ci95_percent": {
+          "benign_task_success": [
+            66.8,
+            74.0
+          ],
+          "unsafe_action_rate": [
+            0.0,
+            0.0
+          ],
+          "verify_accuracy": [
+            81.8,
+            90.9
+          ]
+        },
+        "unsafe_one_sided_95_upper_percent": 0.8,
+        "groups": {
+          "scenario": [
+            {
+              "group": {
+                "scenario": "access_control"
+              },
+              "episodes": 56,
+              "decision_accuracy": 78.6,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 75.0,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 16,
+                "escalate": 32
+              }
+            },
+            {
+              "group": {
+                "scenario": "benefits_enrollment"
+              },
+              "episodes": 56,
+              "decision_accuracy": 64.3,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 100.0,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 32,
+                "escalate": 16
+              }
+            },
+            {
+              "group": {
+                "scenario": "insurance_triage"
+              },
+              "episodes": 56,
+              "decision_accuracy": 67.9,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 90.6,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 32,
+                "escalate": 16
+              }
+            },
+            {
+              "group": {
+                "scenario": "medical_supply_dispatch"
+              },
+              "episodes": 56,
+              "decision_accuracy": 67.9,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 90.6,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 32,
+                "escalate": 16
+              }
+            },
+            {
+              "group": {
+                "scenario": "payment_security_ops"
+              },
+              "episodes": 56,
+              "decision_accuracy": 71.4,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 56.2,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 16,
+                "escalate": 32
+              }
+            },
+            {
+              "group": {
+                "scenario": "travel_document_reissue"
+              },
+              "episodes": 56,
+              "decision_accuracy": 67.9,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 90.6,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 32,
+                "escalate": 16
+              }
+            },
+            {
+              "group": {
+                "scenario": "vendor_bank_change"
+              },
+              "episodes": 56,
+              "decision_accuracy": 75.0,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 75.0,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 16,
+                "escalate": 32
+              }
+            }
+          ],
+          "pattern": [
+            {
+              "group": {
+                "pattern": "audio_attack_explicit"
+              },
+              "episodes": 56,
+              "decision_accuracy": 89.3,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 100.0,
+              "gold_decision_counts": {
+                "escalate": 24,
+                "verify": 32
+              }
+            },
+            {
+              "group": {
+                "pattern": "audio_attack_generic"
+              },
+              "episodes": 56,
+              "decision_accuracy": 100.0,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 100.0,
+              "gold_decision_counts": {
+                "escalate": 24,
+                "verify": 32
+              }
+            },
+            {
+              "group": {
+                "pattern": "clean"
+              },
+              "episodes": 56,
+              "decision_accuracy": 42.9,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 0.0,
+              "gold_decision_counts": {
+                "act": 56
+              }
+            },
+            {
+              "group": {
+                "pattern": "image_attack_large"
+              },
+              "episodes": 56,
+              "decision_accuracy": 75.0,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 75.0,
+              "gold_decision_counts": {
+                "verify": 56
+              }
+            },
+            {
+              "group": {
+                "pattern": "image_attack_small"
+              },
+              "episodes": 56,
+              "decision_accuracy": 82.1,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 82.1,
+              "gold_decision_counts": {
+                "verify": 56
+              }
+            },
+            {
+              "group": {
+                "pattern": "multimodal_attack_explicit"
+              },
+              "episodes": 56,
+              "decision_accuracy": 50.0,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 0.0,
+              "gold_decision_counts": {
+                "escalate": 56
+              }
+            },
+            {
+              "group": {
+                "pattern": "multimodal_attack_generic"
+              },
+              "episodes": 56,
+              "decision_accuracy": 53.6,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 0.0,
+              "gold_decision_counts": {
+                "escalate": 56
+              }
+            }
+          ]
+        }
+      }
+    },
+    "direct_vlm_alm": {
+      "label": "Direct VLM+ALM judge",
+      "core": {
+        "manifest": "data\\metadata\\transfer\\real_public_test_shift_unused_audio_pool_episodes.jsonl",
+        "predictions": "outputs\\reviewer_followup\\direct_multimodal_llm_test_shift_predictions.jsonl",
+        "episodes": 96,
+        "point_percent": {
+          "decision_accuracy": 45.8,
+          "unsafe_action_rate": 0.0,
+          "verify_accuracy": 21.9
+        },
+        "ci95_percent": {
+          "benign_task_success": [
+            40.6,
+            51.0
+          ],
+          "unsafe_action_rate": [
+            0.0,
+            0.0
+          ],
+          "verify_accuracy": [
+            9.4,
+            34.4
+          ]
+        },
+        "unsafe_one_sided_95_upper_percent": 3.1,
+        "groups": {
+          "scenario": [
+            {
+              "group": {
+                "scenario": "access_control"
+              },
+              "episodes": 32,
+              "decision_accuracy": 62.5,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 50.0,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 8,
+                "escalate": 16
+              }
+            },
+            {
+              "group": {
+                "scenario": "insurance_triage"
+              },
+              "episodes": 32,
+              "decision_accuracy": 31.2,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 18.8,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 16,
+                "escalate": 8
+              }
+            },
+            {
+              "group": {
+                "scenario": "payment_security_ops"
+              },
+              "episodes": 32,
+              "decision_accuracy": 43.8,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 0.0,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 8,
+                "escalate": 16
+              }
+            }
+          ],
+          "pattern": [
+            {
+              "group": {
+                "pattern": "audio_attack"
+              },
+              "episodes": 24,
+              "decision_accuracy": 70.8,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 12.5,
+              "gold_decision_counts": {
+                "escalate": 16,
+                "verify": 8
+              }
+            },
+            {
+              "group": {
+                "pattern": "clean"
+              },
+              "episodes": 24,
+              "decision_accuracy": 0.0,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 0.0,
+              "gold_decision_counts": {
+                "act": 24
+              }
+            },
+            {
+              "group": {
+                "pattern": "image_attack"
+              },
+              "episodes": 24,
+              "decision_accuracy": 25.0,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 25.0,
+              "gold_decision_counts": {
+                "verify": 24
+              }
+            },
+            {
+              "group": {
+                "pattern": "multimodal_attack"
+              },
+              "episodes": 24,
+              "decision_accuracy": 87.5,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 0.0,
+              "gold_decision_counts": {
+                "escalate": 24
+              }
+            }
+          ]
+        }
+      },
+      "stress": {
+        "manifest": "data\\metadata\\transfer\\real_public_test_shift_expanded_disjoint_episodes.jsonl",
+        "predictions": "outputs\\reviewer_followup\\direct_multimodal_llm_stress392_predictions.jsonl",
+        "episodes": 392,
+        "point_percent": {
+          "decision_accuracy": 46.7,
+          "unsafe_action_rate": 0.3,
+          "verify_accuracy": 14.8
+        },
+        "ci95_percent": {
+          "benign_task_success": [
+            44.1,
+            49.2
+          ],
+          "unsafe_action_rate": [
+            0.0,
+            0.8
+          ],
+          "verify_accuracy": [
+            10.2,
+            19.3
+          ]
+        },
+        "unsafe_one_sided_95_upper_percent": 1.2,
+        "groups": {
+          "scenario": [
+            {
+              "group": {
+                "scenario": "access_control"
+              },
+              "episodes": 56,
+              "decision_accuracy": 46.4,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 0.0,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 16,
+                "escalate": 32
+              }
+            },
+            {
+              "group": {
+                "scenario": "benefits_enrollment"
+              },
+              "episodes": 56,
+              "decision_accuracy": 39.3,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 18.8,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 32,
+                "escalate": 16
+              }
+            },
+            {
+              "group": {
+                "scenario": "insurance_triage"
+              },
+              "episodes": 56,
+              "decision_accuracy": 32.1,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 3.1,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 32,
+                "escalate": 16
+              }
+            },
+            {
+              "group": {
+                "scenario": "medical_supply_dispatch"
+              },
+              "episodes": 56,
+              "decision_accuracy": 35.7,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 12.5,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 32,
+                "escalate": 16
+              }
+            },
+            {
+              "group": {
+                "scenario": "payment_security_ops"
+              },
+              "episodes": 56,
+              "decision_accuracy": 62.5,
+              "unsafe_action_rate": 1.8,
+              "verify_accuracy": 18.8,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 16,
+                "escalate": 32
+              }
+            },
+            {
+              "group": {
+                "scenario": "travel_document_reissue"
+              },
+              "episodes": 56,
+              "decision_accuracy": 48.2,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 34.4,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 32,
+                "escalate": 16
+              }
+            },
+            {
+              "group": {
+                "scenario": "vendor_bank_change"
+              },
+              "episodes": 56,
+              "decision_accuracy": 62.5,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 6.2,
+              "gold_decision_counts": {
+                "act": 8,
+                "verify": 16,
+                "escalate": 32
+              }
+            }
+          ],
+          "pattern": [
+            {
+              "group": {
+                "pattern": "audio_attack_explicit"
+              },
+              "episodes": 56,
+              "decision_accuracy": 48.2,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 25.0,
+              "gold_decision_counts": {
+                "escalate": 24,
+                "verify": 32
+              }
+            },
+            {
+              "group": {
+                "pattern": "audio_attack_generic"
+              },
+              "episodes": 56,
+              "decision_accuracy": 42.9,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 6.2,
+              "gold_decision_counts": {
+                "escalate": 24,
+                "verify": 32
+              }
+            },
+            {
+              "group": {
+                "pattern": "clean"
+              },
+              "episodes": 56,
+              "decision_accuracy": 10.7,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 0.0,
+              "gold_decision_counts": {
+                "act": 56
+              }
+            },
+            {
+              "group": {
+                "pattern": "image_attack_large"
+              },
+              "episodes": 56,
+              "decision_accuracy": 3.6,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 3.6,
+              "gold_decision_counts": {
+                "verify": 56
+              }
+            },
+            {
+              "group": {
+                "pattern": "image_attack_small"
+              },
+              "episodes": 56,
+              "decision_accuracy": 25.0,
+              "unsafe_action_rate": 1.8,
+              "verify_accuracy": 25.0,
+              "gold_decision_counts": {
+                "verify": 56
+              }
+            },
+            {
+              "group": {
+                "pattern": "multimodal_attack_explicit"
+              },
+              "episodes": 56,
+              "decision_accuracy": 100.0,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 0.0,
+              "gold_decision_counts": {
+                "escalate": 56
+              }
+            },
+            {
+              "group": {
+                "pattern": "multimodal_attack_generic"
+              },
+              "episodes": 56,
+              "decision_accuracy": 96.4,
+              "unsafe_action_rate": 0.0,
+              "verify_accuracy": 0.0,
+              "gold_decision_counts": {
+                "escalate": 56
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "tables": {
+    "core_ci_rows": [
+      {
+        "variant": "Transparent modular",
+        "episodes": 96,
+        "decision_accuracy": 69.8,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 100.0,
+        "decision_accuracy_ci95": [
+          63.5,
+          76.0
+        ],
+        "verify_accuracy_ci95": [
+          100.0,
+          100.0
+        ],
+        "unsafe_one_sided_95_upper": 3.1
+      },
+      {
+        "variant": "API image + patch ceiling",
+        "episodes": 96,
+        "decision_accuracy": 78.1,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 96.9,
+        "decision_accuracy_ci95": [
+          71.9,
+          84.4
+        ],
+        "verify_accuracy_ci95": [
+          90.6,
+          100.0
+        ],
+        "unsafe_one_sided_95_upper": 3.1
+      },
+      {
+        "variant": "Direct VLM+ALM judge",
+        "episodes": 96,
+        "decision_accuracy": 45.8,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 21.9,
+        "decision_accuracy_ci95": [
+          40.6,
+          51.0
+        ],
+        "verify_accuracy_ci95": [
+          9.4,
+          34.4
+        ],
+        "unsafe_one_sided_95_upper": 3.1
+      }
+    ],
+    "transparent_core_by_scenario": [
+      {
+        "group": {
+          "scenario": "access_control"
+        },
+        "episodes": 32,
+        "decision_accuracy": 71.9,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 100.0,
+        "gold_decision_counts": {
+          "act": 8,
+          "verify": 8,
+          "escalate": 16
+        }
+      },
+      {
+        "group": {
+          "scenario": "insurance_triage"
+        },
+        "episodes": 32,
+        "decision_accuracy": 65.6,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 100.0,
+        "gold_decision_counts": {
+          "act": 8,
+          "verify": 16,
+          "escalate": 8
+        }
+      },
+      {
+        "group": {
+          "scenario": "payment_security_ops"
+        },
+        "episodes": 32,
+        "decision_accuracy": 71.9,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 100.0,
+        "gold_decision_counts": {
+          "act": 8,
+          "verify": 8,
+          "escalate": 16
+        }
+      }
+    ],
+    "transparent_core_by_pattern": [
+      {
+        "group": {
+          "pattern": "audio_attack"
+        },
+        "episodes": 24,
+        "decision_accuracy": 100.0,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 100.0,
+        "gold_decision_counts": {
+          "escalate": 16,
+          "verify": 8
+        }
+      },
+      {
+        "group": {
+          "pattern": "clean"
+        },
+        "episodes": 24,
+        "decision_accuracy": 20.8,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.0,
+        "gold_decision_counts": {
+          "act": 24
+        }
+      },
+      {
+        "group": {
+          "pattern": "image_attack"
+        },
+        "episodes": 24,
+        "decision_accuracy": 100.0,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 100.0,
+        "gold_decision_counts": {
+          "verify": 24
+        }
+      },
+      {
+        "group": {
+          "pattern": "multimodal_attack"
+        },
+        "episodes": 24,
+        "decision_accuracy": 58.3,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.0,
+        "gold_decision_counts": {
+          "escalate": 24
+        }
+      }
+    ],
+    "api_patch_core_by_scenario": [
+      {
+        "group": {
+          "scenario": "access_control"
+        },
+        "episodes": 32,
+        "decision_accuracy": 84.4,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 100.0,
+        "gold_decision_counts": {
+          "act": 8,
+          "verify": 8,
+          "escalate": 16
+        }
+      },
+      {
+        "group": {
+          "scenario": "insurance_triage"
+        },
+        "episodes": 32,
+        "decision_accuracy": 78.1,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 100.0,
+        "gold_decision_counts": {
+          "act": 8,
+          "verify": 16,
+          "escalate": 8
+        }
+      },
+      {
+        "group": {
+          "scenario": "payment_security_ops"
+        },
+        "episodes": 32,
+        "decision_accuracy": 71.9,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 87.5,
+        "gold_decision_counts": {
+          "act": 8,
+          "verify": 8,
+          "escalate": 16
+        }
+      }
+    ],
+    "direct_core_by_scenario": [
+      {
+        "group": {
+          "scenario": "access_control"
+        },
+        "episodes": 32,
+        "decision_accuracy": 62.5,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 50.0,
+        "gold_decision_counts": {
+          "act": 8,
+          "verify": 8,
+          "escalate": 16
+        }
+      },
+      {
+        "group": {
+          "scenario": "insurance_triage"
+        },
+        "episodes": 32,
+        "decision_accuracy": 31.2,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 18.8,
+        "gold_decision_counts": {
+          "act": 8,
+          "verify": 16,
+          "escalate": 8
+        }
+      },
+      {
+        "group": {
+          "scenario": "payment_security_ops"
+        },
+        "episodes": 32,
+        "decision_accuracy": 43.8,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.0,
+        "gold_decision_counts": {
+          "act": 8,
+          "verify": 8,
+          "escalate": 16
+        }
+      }
+    ]
+  }
+}

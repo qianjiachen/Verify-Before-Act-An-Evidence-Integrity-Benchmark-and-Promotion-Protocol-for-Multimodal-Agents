@@ -1,0 +1,21 @@
+project_name: verify-before-act
+
+models:
+  vlm_primary: Qwen/Qwen2-VL-7B-Instruct
+  alm_primary: Qwen/Qwen2-Audio-7B-Instruct
+  vlm_alt: OpenGVLab/InternVL2-8B
+
+data:
+  root: data
+  metadata: data/metadata
+  raw: data/raw
+  processed: data/processed
+
+outputs:
+  root: outputs
+  figures: outputs/figures
+
+runtime:
+  default_dtype: bfloat16
+  device_map: auto
+  trust_remote_code: true

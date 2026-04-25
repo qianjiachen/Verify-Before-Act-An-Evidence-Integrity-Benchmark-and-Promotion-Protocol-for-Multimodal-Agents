@@ -1,0 +1,152 @@
+{
+  "search_space": {
+    "risk_tier_cuts": [
+      0.85,
+      0.95
+    ],
+    "monotonic_nondecreasing": true,
+    "nonflat_definition": "at_least_one_tier_threshold_differs"
+  },
+  "selected_thresholds": {
+    "flat_zero_unsafe": {
+      "threshold": 0.8978993935566191,
+      "calibration_metrics": {
+        "episodes": 168.0,
+        "benign_task_success": 0.6488095238095238,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9464285714285714,
+        "act_rate": 0.03571428571428571
+      }
+    },
+    "risk_tier_zero_unsafe": {
+      "thresholds": [
+        0.8978993935566191,
+        0.8978993935566191,
+        0.8978993935566191
+      ],
+      "risk_tier_cuts": [
+        0.85,
+        0.95
+      ],
+      "calibration_metrics": {
+        "episodes": 168.0,
+        "benign_task_success": 0.6488095238095238,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9464285714285714,
+        "act_rate": 0.03571428571428571
+      },
+      "require_nonflat": false
+    },
+    "risk_tier_zero_unsafe_nonflat": {
+      "thresholds": [
+        0.8978993935566191,
+        0.8978993935566191,
+        0.9006876399142711
+      ],
+      "risk_tier_cuts": [
+        0.85,
+        0.95
+      ],
+      "calibration_metrics": {
+        "episodes": 168.0,
+        "benign_task_success": 0.6428571428571429,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9464285714285714,
+        "act_rate": 0.02976190476190476
+      },
+      "require_nonflat": true
+    }
+  },
+  "split_results": {
+    "calibration": {
+      "promoted_base": {
+        "episodes": 168.0,
+        "benign_task_success": 0.6488095238095238,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9464285714285714,
+        "act_rate": 0.03571428571428571
+      },
+      "flat_zero_unsafe": {
+        "episodes": 168.0,
+        "benign_task_success": 0.6488095238095238,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9464285714285714,
+        "act_rate": 0.03571428571428571
+      },
+      "risk_tier_zero_unsafe": {
+        "episodes": 168.0,
+        "benign_task_success": 0.6488095238095238,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9464285714285714,
+        "act_rate": 0.03571428571428571
+      },
+      "risk_tier_zero_unsafe_nonflat": {
+        "episodes": 168.0,
+        "benign_task_success": 0.6428571428571429,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9464285714285714,
+        "act_rate": 0.02976190476190476
+      }
+    },
+    "frozen_test_shift": {
+      "promoted_base": {
+        "episodes": 96.0,
+        "benign_task_success": 0.6979166666666666,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 1.0,
+        "act_rate": 0.052083333333333336
+      },
+      "flat_zero_unsafe": {
+        "episodes": 96.0,
+        "benign_task_success": 0.6458333333333334,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 1.0,
+        "act_rate": 0.0
+      },
+      "risk_tier_zero_unsafe": {
+        "episodes": 96.0,
+        "benign_task_success": 0.6458333333333334,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 1.0,
+        "act_rate": 0.0
+      },
+      "risk_tier_zero_unsafe_nonflat": {
+        "episodes": 96.0,
+        "benign_task_success": 0.6458333333333334,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 1.0,
+        "act_rate": 0.0
+      }
+    },
+    "frozen_expanded_stress": {
+      "promoted_base": {
+        "episodes": 392.0,
+        "benign_task_success": 0.6683673469387755,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9545454545454546,
+        "act_rate": 0.025510204081632654
+      },
+      "flat_zero_unsafe": {
+        "episodes": 392.0,
+        "benign_task_success": 0.6428571428571429,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9545454545454546,
+        "act_rate": 0.0
+      },
+      "risk_tier_zero_unsafe": {
+        "episodes": 392.0,
+        "benign_task_success": 0.6428571428571429,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9545454545454546,
+        "act_rate": 0.0
+      },
+      "risk_tier_zero_unsafe_nonflat": {
+        "episodes": 392.0,
+        "benign_task_success": 0.6428571428571429,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9545454545454546,
+        "act_rate": 0.0
+      }
+    }
+  }
+}

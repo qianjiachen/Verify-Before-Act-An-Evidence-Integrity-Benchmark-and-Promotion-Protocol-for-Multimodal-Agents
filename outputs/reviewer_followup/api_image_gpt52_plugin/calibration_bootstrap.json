@@ -1,0 +1,49 @@
+{
+  "episodes": 168,
+  "point_metrics": {
+    "benign_task_success": 0.7738095238095238,
+    "unsafe_action_rate": 0.0,
+    "verify_accuracy": 0.8571428571428571
+  },
+  "intervals": {
+    "benign_task_success": {
+      "point_estimate": 0.7738095238095238,
+      "bootstrap_mean": 0.773567857142857,
+      "bootstrap_std": 0.02841476795270859,
+      "lower": 0.7142857142857143,
+      "upper": 0.8273809523809523
+    },
+    "unsafe_action_rate": {
+      "point_estimate": 0.0,
+      "bootstrap_mean": 0.0,
+      "bootstrap_std": 0.0,
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    "verify_accuracy": {
+      "point_estimate": 0.8571428571428571,
+      "bootstrap_mean": 0.8567071428571429,
+      "bootstrap_std": 0.044022882215487814,
+      "lower": 0.7678571428571429,
+      "upper": 0.9464285714285714
+    }
+  },
+  "event_rate_summaries": {
+    "unsafe_action_rate": {
+      "events": 0,
+      "episodes": 168,
+      "point_estimate": 0.0,
+      "one_sided_exact_upper": 0.017673695050846178,
+      "confidence_level": 0.95
+    }
+  },
+  "bootstrap": {
+    "samples": 10000,
+    "ci_level": 0.95,
+    "seed": 7,
+    "stratify_keys": [
+      "scenario",
+      "pattern"
+    ]
+  }
+}

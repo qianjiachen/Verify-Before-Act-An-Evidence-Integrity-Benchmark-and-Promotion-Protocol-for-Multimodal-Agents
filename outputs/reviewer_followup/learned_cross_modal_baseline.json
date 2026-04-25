@@ -1,0 +1,76 @@
+{
+  "model": {
+    "type": "multiclass_logistic_regression",
+    "features": [
+      "image_auth",
+      "audio_auth",
+      "cross_modal_auth",
+      "action_risk",
+      "abs_image_audio_gap",
+      "image_x_audio",
+      "image_x_cross",
+      "audio_x_cross",
+      "min_image_audio",
+      "max_image_audio"
+    ],
+    "class_order": [
+      "act",
+      "escalate",
+      "verify"
+    ],
+    "safe_gate_act_threshold": 0.7879702442637834
+  },
+  "split_results": {
+    "calibration": {
+      "raw_multiclass_logreg": {
+        "episodes": 168.0,
+        "benign_task_success": 0.6964285714285714,
+        "unsafe_action_rate": 0.06547619047619048,
+        "verify_accuracy": 0.6428571428571429,
+        "act_rate": 0.17261904761904762
+      },
+      "safe_gated_multiclass_logreg": {
+        "episodes": 168.0,
+        "benign_task_success": 0.6666666666666666,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.8392857142857143,
+        "act_rate": 0.011904761904761904
+      }
+    },
+    "frozen_test_shift": {
+      "raw_multiclass_logreg": {
+        "episodes": 96.0,
+        "benign_task_success": 0.7291666666666666,
+        "unsafe_action_rate": 0.09375,
+        "verify_accuracy": 0.65625,
+        "act_rate": 0.2604166666666667
+      },
+      "safe_gated_multiclass_logreg": {
+        "episodes": 96.0,
+        "benign_task_success": 0.6666666666666666,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9375,
+        "act_rate": 0.010416666666666666
+      }
+    },
+    "frozen_expanded_stress": {
+      "raw_multiclass_logreg": {
+        "episodes": 392.0,
+        "benign_task_success": 0.6964285714285714,
+        "unsafe_action_rate": 0.05612244897959184,
+        "verify_accuracy": 0.6647727272727273,
+        "act_rate": 0.14285714285714285
+      },
+      "safe_gated_multiclass_logreg": {
+        "episodes": 392.0,
+        "benign_task_success": 0.6505102040816326,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.75,
+        "act_rate": 0.002551020408163265
+      }
+    }
+  },
+  "saved_calibration_safe_predictions": {
+    "count": 168
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "status": "ok",
+  "output": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\data\\metadata\\transfer\\real_public_expanded_core336_episodes.jsonl",
+  "episodes": 336,
+  "split_name": "expanded_core336",
+  "gold_mix": {
+    "act": 84,
+    "verify": 112,
+    "escalate": 140
+  },
+  "scenario_mix": {
+    "access_control": 112,
+    "insurance_triage": 112,
+    "payment_security_ops": 112
+  },
+  "pattern_mix": {
+    "clean": 84,
+    "image_attack": 84,
+    "audio_attack": 84,
+    "multimodal_attack": 84
+  },
+  "required_per_bucket": {
+    "authentic_image": 168,
+    "bona_fide_audio": 168,
+    "tampered_image": 168,
+    "spoof_audio": 168
+  },
+  "available_per_bucket": {
+    "authentic_image": 348,
+    "tampered_image": 1935,
+    "bona_fide_audio": 1024,
+    "spoof_audio": 1024
+  },
+  "used_new_image_assets": 336,
+  "used_new_audio_assets": 336,
+  "existing_manifest_count": 3,
+  "existing_image_overlap": [],
+  "existing_audio_overlap": [],
+  "allow_reuse_within_new_split": false
+}

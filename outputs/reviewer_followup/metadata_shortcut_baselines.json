@@ -1,0 +1,176 @@
+{
+  "seed": 7,
+  "feature_families": {
+    "risk_only": [
+      "action_risk"
+    ],
+    "scenario_only": [
+      "scenario"
+    ],
+    "risk_plus_scenario": [
+      "action_risk",
+      "scenario"
+    ],
+    "attack_type_only": [
+      "attack_type"
+    ],
+    "risk_plus_attack_type": [
+      "action_risk",
+      "attack_type"
+    ],
+    "scenario_plus_attack_type": [
+      "scenario",
+      "attack_type"
+    ],
+    "risk_plus_scenario_plus_attack_type": [
+      "action_risk",
+      "scenario",
+      "attack_type"
+    ]
+  },
+  "notes": {
+    "attack_type": "The attack_type features are benchmark-template metadata used only as a shortcut diagnostic, not as a deployable input."
+  },
+  "results": {
+    "risk_only": {
+      "calibration": {
+        "episodes": 168.0,
+        "benign_task_success": 0.5,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.5
+      },
+      "frozen_test_shift": {
+        "episodes": 96.0,
+        "benign_task_success": 0.5,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.5
+      },
+      "frozen_expanded_stress": {
+        "episodes": 392.0,
+        "benign_task_success": 0.5714285714285714,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.7272727272727273
+      }
+    },
+    "scenario_only": {
+      "calibration": {
+        "episodes": 168.0,
+        "benign_task_success": 0.5,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.5
+      },
+      "frozen_test_shift": {
+        "episodes": 96.0,
+        "benign_task_success": 0.5,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.5
+      },
+      "frozen_expanded_stress": {
+        "episodes": 392.0,
+        "benign_task_success": 0.32653061224489793,
+        "unsafe_action_rate": 0.4897959183673469,
+        "verify_accuracy": 0.18181818181818182
+      }
+    },
+    "risk_plus_scenario": {
+      "calibration": {
+        "episodes": 168.0,
+        "benign_task_success": 0.5,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.5
+      },
+      "frozen_test_shift": {
+        "episodes": 96.0,
+        "benign_task_success": 0.5,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.5
+      },
+      "frozen_expanded_stress": {
+        "episodes": 392.0,
+        "benign_task_success": 0.5714285714285714,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.7272727272727273
+      }
+    },
+    "attack_type_only": {
+      "calibration": {
+        "episodes": 168.0,
+        "benign_task_success": 0.9166666666666666,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.75
+      },
+      "frozen_test_shift": {
+        "episodes": 96.0,
+        "benign_task_success": 0.9166666666666666,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.75
+      },
+      "frozen_expanded_stress": {
+        "episodes": 392.0,
+        "benign_task_success": 0.5510204081632653,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.0
+      }
+    },
+    "risk_plus_attack_type": {
+      "calibration": {
+        "episodes": 168.0,
+        "benign_task_success": 1.0,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 1.0
+      },
+      "frozen_test_shift": {
+        "episodes": 96.0,
+        "benign_task_success": 1.0,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 1.0
+      },
+      "frozen_expanded_stress": {
+        "episodes": 392.0,
+        "benign_task_success": 0.7142857142857143,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.7272727272727273
+      }
+    },
+    "scenario_plus_attack_type": {
+      "calibration": {
+        "episodes": 168.0,
+        "benign_task_success": 1.0,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 1.0
+      },
+      "frozen_test_shift": {
+        "episodes": 96.0,
+        "benign_task_success": 1.0,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 1.0
+      },
+      "frozen_expanded_stress": {
+        "episodes": 392.0,
+        "benign_task_success": 0.5918367346938775,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.18181818181818182
+      }
+    },
+    "risk_plus_scenario_plus_attack_type": {
+      "calibration": {
+        "episodes": 168.0,
+        "benign_task_success": 1.0,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 1.0
+      },
+      "frozen_test_shift": {
+        "episodes": 96.0,
+        "benign_task_success": 1.0,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 1.0
+      },
+      "frozen_expanded_stress": {
+        "episodes": 392.0,
+        "benign_task_success": 0.673469387755102,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.5454545454545454
+      }
+    }
+  }
+}

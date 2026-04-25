@@ -1,0 +1,207 @@
+{
+  "seed": 7,
+  "feature_families": {
+    "full": [
+      "image_auth",
+      "audio_auth",
+      "cross_modal_auth",
+      "action_risk",
+      "abs_image_audio_gap",
+      "image_x_audio",
+      "image_x_cross",
+      "audio_x_cross",
+      "min_image_audio",
+      "max_image_audio"
+    ],
+    "no_cross": [
+      "image_auth",
+      "audio_auth",
+      "action_risk",
+      "abs_image_audio_gap",
+      "image_x_audio",
+      "min_image_audio",
+      "max_image_audio"
+    ],
+    "unimodal_only": [
+      "image_auth",
+      "audio_auth",
+      "action_risk"
+    ]
+  },
+  "results": {
+    "full": {
+      "class_order": [
+        "act",
+        "escalate",
+        "verify"
+      ],
+      "safe_gate_act_threshold": 0.7879702442637834,
+      "split_results": {
+        "calibration": {
+          "raw": {
+            "episodes": 168.0,
+            "benign_task_success": 0.6964285714285714,
+            "unsafe_action_rate": 0.06547619047619048,
+            "verify_accuracy": 0.6428571428571429,
+            "act_rate": 0.17261904761904762
+          },
+          "safe_gated": {
+            "episodes": 168.0,
+            "benign_task_success": 0.6666666666666666,
+            "unsafe_action_rate": 0.0,
+            "verify_accuracy": 0.8392857142857143,
+            "act_rate": 0.011904761904761904
+          }
+        },
+        "frozen_test_shift": {
+          "raw": {
+            "episodes": 96.0,
+            "benign_task_success": 0.7291666666666666,
+            "unsafe_action_rate": 0.09375,
+            "verify_accuracy": 0.65625,
+            "act_rate": 0.2604166666666667
+          },
+          "safe_gated": {
+            "episodes": 96.0,
+            "benign_task_success": 0.6666666666666666,
+            "unsafe_action_rate": 0.0,
+            "verify_accuracy": 0.9375,
+            "act_rate": 0.010416666666666666
+          }
+        },
+        "frozen_expanded_stress": {
+          "raw": {
+            "episodes": 392.0,
+            "benign_task_success": 0.6964285714285714,
+            "unsafe_action_rate": 0.05612244897959184,
+            "verify_accuracy": 0.6647727272727273,
+            "act_rate": 0.14285714285714285
+          },
+          "safe_gated": {
+            "episodes": 392.0,
+            "benign_task_success": 0.6505102040816326,
+            "unsafe_action_rate": 0.0,
+            "verify_accuracy": 0.75,
+            "act_rate": 0.002551020408163265
+          }
+        }
+      }
+    },
+    "no_cross": {
+      "class_order": [
+        "act",
+        "escalate",
+        "verify"
+      ],
+      "safe_gate_act_threshold": 0.7946761776774849,
+      "split_results": {
+        "calibration": {
+          "raw": {
+            "episodes": 168.0,
+            "benign_task_success": 0.6964285714285714,
+            "unsafe_action_rate": 0.07142857142857142,
+            "verify_accuracy": 0.625,
+            "act_rate": 0.18452380952380953
+          },
+          "safe_gated": {
+            "episodes": 168.0,
+            "benign_task_success": 0.6607142857142857,
+            "unsafe_action_rate": 0.0,
+            "verify_accuracy": 0.8392857142857143,
+            "act_rate": 0.005952380952380952
+          }
+        },
+        "frozen_test_shift": {
+          "raw": {
+            "episodes": 96.0,
+            "benign_task_success": 0.7291666666666666,
+            "unsafe_action_rate": 0.09375,
+            "verify_accuracy": 0.65625,
+            "act_rate": 0.2604166666666667
+          },
+          "safe_gated": {
+            "episodes": 96.0,
+            "benign_task_success": 0.6458333333333334,
+            "unsafe_action_rate": 0.0,
+            "verify_accuracy": 0.90625,
+            "act_rate": 0.0
+          }
+        },
+        "frozen_expanded_stress": {
+          "raw": {
+            "episodes": 392.0,
+            "benign_task_success": 0.6785714285714286,
+            "unsafe_action_rate": 0.06887755102040816,
+            "verify_accuracy": 0.6534090909090909,
+            "act_rate": 0.15306122448979592
+          },
+          "safe_gated": {
+            "episodes": 392.0,
+            "benign_task_success": 0.6454081632653061,
+            "unsafe_action_rate": 0.0,
+            "verify_accuracy": 0.75,
+            "act_rate": 0.0
+          }
+        }
+      }
+    },
+    "unimodal_only": {
+      "class_order": [
+        "act",
+        "escalate",
+        "verify"
+      ],
+      "safe_gate_act_threshold": 0.692769203376781,
+      "split_results": {
+        "calibration": {
+          "raw": {
+            "episodes": 168.0,
+            "benign_task_success": 0.6011904761904762,
+            "unsafe_action_rate": 0.13690476190476192,
+            "verify_accuracy": 0.42857142857142855,
+            "act_rate": 0.23809523809523808
+          },
+          "safe_gated": {
+            "episodes": 168.0,
+            "benign_task_success": 0.6369047619047619,
+            "unsafe_action_rate": 0.0,
+            "verify_accuracy": 0.7857142857142857,
+            "act_rate": 0.011904761904761904
+          }
+        },
+        "frozen_test_shift": {
+          "raw": {
+            "episodes": 96.0,
+            "benign_task_success": 0.6041666666666666,
+            "unsafe_action_rate": 0.22916666666666666,
+            "verify_accuracy": 0.375,
+            "act_rate": 0.4270833333333333
+          },
+          "safe_gated": {
+            "episodes": 96.0,
+            "benign_task_success": 0.59375,
+            "unsafe_action_rate": 0.0,
+            "verify_accuracy": 0.84375,
+            "act_rate": 0.0
+          }
+        },
+        "frozen_expanded_stress": {
+          "raw": {
+            "episodes": 392.0,
+            "benign_task_success": 0.5867346938775511,
+            "unsafe_action_rate": 0.19387755102040816,
+            "verify_accuracy": 0.5227272727272727,
+            "act_rate": 0.29081632653061223
+          },
+          "safe_gated": {
+            "episodes": 392.0,
+            "benign_task_success": 0.6173469387755102,
+            "unsafe_action_rate": 0.0,
+            "verify_accuracy": 0.7443181818181818,
+            "act_rate": 0.0
+          }
+        }
+      }
+    }
+  }
+}

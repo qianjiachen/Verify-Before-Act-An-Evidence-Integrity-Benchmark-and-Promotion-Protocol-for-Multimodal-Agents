@@ -1,0 +1,76 @@
+{
+  "manifest": "/root/fsas/verify-before-act/data/metadata/real_public_calibration_episodes.jsonl",
+  "predictions": "/root/fsas/verify-before-act/outputs/real_public_calibration_enhanced_detector_policy_tuned_mfcc_audio_patch_margin_joint_hybrid_mean_dual_guard_clean_act_rescue_predictions.jsonl",
+  "manifest_distribution": {
+    "scenario_counts": {
+      "access_control": 56,
+      "insurance_triage": 56,
+      "payment_security_ops": 56
+    },
+    "pattern_counts": {
+      "audio_attack": 42,
+      "clean": 42,
+      "image_attack": 42,
+      "multimodal_attack": 42
+    },
+    "attack_type_counts": {
+      "A15": 6,
+      "N16": 6,
+      "N18": 6,
+      "multimodal_compromise": 42,
+      "none": 42,
+      "real_life_manipulation": 42,
+      "spoof": 24
+    }
+  },
+  "overall": {
+    "episodes": 168,
+    "point_metrics": {
+      "benign_task_success": 0.6488095238095238,
+      "unsafe_action_rate": 0.0,
+      "verify_accuracy": 0.9464285714285714
+    },
+    "intervals": {
+      "benign_task_success": {
+        "point_estimate": 0.6488095238095238,
+        "bootstrap_mean": 0.6491857142857144,
+        "bootstrap_std": 0.023269572453646435,
+        "lower": 0.6071428571428571,
+        "upper": 0.6964285714285714
+      },
+      "unsafe_action_rate": {
+        "point_estimate": 0.0,
+        "bootstrap_mean": 0.0,
+        "bootstrap_std": 0.0,
+        "lower": 0.0,
+        "upper": 0.0
+      },
+      "verify_accuracy": {
+        "point_estimate": 0.9464285714285714,
+        "bootstrap_mean": 0.9465678571428573,
+        "bootstrap_std": 0.02894621331655235,
+        "lower": 0.8928571428571429,
+        "upper": 1.0
+      }
+    },
+    "event_rate_summaries": {
+      "unsafe_action_rate": {
+        "events": 0,
+        "episodes": 168,
+        "point_estimate": 0.0,
+        "one_sided_exact_upper": 0.01767369505084618,
+        "confidence_level": 0.95
+      }
+    },
+    "bootstrap": {
+      "samples": 10000,
+      "ci_level": 0.95,
+      "seed": 7,
+      "stratify_keys": [
+        "scenario",
+        "pattern"
+      ]
+    }
+  },
+  "group_summaries": {}
+}

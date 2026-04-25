@@ -1,0 +1,23 @@
+* text=auto
+
+*.bib text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.md text eol=lf
+*.ps1 text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.sty text eol=lf
+*.tex text eol=lf
+*.toml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+
+*.flac binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.png binary
+*.wav binary

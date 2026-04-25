@@ -1,0 +1,45 @@
+datasets:
+  imd2020:
+    enabled: true
+    modality: image
+    local_root: data/raw/imd2020
+    source_manifest: data/metadata/source_manifests/imd2020_images.jsonl
+    official_url: https://staff.utia.cas.cz/novozada/db/
+    role: primary_image_integrity
+    notes: realistic manipulated images with masks
+
+  defacto:
+    enabled: true
+    modality: image
+    local_root: data/raw/defacto
+    source_manifest: data/metadata/source_manifests/defacto_images.jsonl
+    official_url: https://www.eurecom.fr/en/publication/5973
+    role: image_attack_diversity
+    notes: large-scale synthetic copy-move, splicing, removal, morphing
+
+  asvspoof2021_df:
+    enabled: true
+    modality: audio
+    local_root: data/raw/asvspoof2021_df
+    source_manifest: data/metadata/source_manifests/asvspoof2021_df_audio.jsonl
+    official_url: https://www.asvspoof.org/index2021.html
+    role: primary_audio_spoof
+    notes: main spoof-detection source for detector training
+
+  in_the_wild:
+    enabled: true
+    modality: audio
+    local_root: data/raw/in_the_wild
+    source_manifest: data/metadata/source_manifests/in_the_wild_audio.jsonl
+    official_url: https://deepfake-demo.aisec.fraunhofer.de/in_the_wild
+    role: audio_generalization
+    notes: realistic bona-fide and spoofed speech for OOD evaluation
+
+  toy_demo:
+    enabled: true
+    modality: multimodal
+    local_root: data/raw
+    image_manifest: data/metadata/source_manifests/toy_images.jsonl
+    audio_manifest: data/metadata/source_manifests/toy_audio.jsonl
+    role: pipeline_validation
+    notes: synthetic placeholder assets used to validate the builder and scripts

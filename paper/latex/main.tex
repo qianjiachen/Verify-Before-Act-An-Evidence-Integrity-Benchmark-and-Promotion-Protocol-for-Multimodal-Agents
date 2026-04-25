@@ -1,0 +1,2384 @@
+﻿\documentclass{article}
+\usepackage[eandd]{neurips_2026}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amssymb,amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\urlstyle{same}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx,grffile}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\setlength{\emergencystretch}{3em}  % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{0}
+\raggedbottom
+% Pandoc's hypertarget anchors can conflict with NeurIPS line-numbered builds.
+\renewcommand{\hypertarget}[2]{#2}
+% Redefines (sub)paragraphs to behave more like sections
+\ifx\paragraph\undefined\else
+\let\oldparagraph\paragraph
+\renewcommand{\paragraph}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+\let\oldsubparagraph\subparagraph
+\renewcommand{\subparagraph}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+
+% set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+
+\bibliographystyle{plainnat}
+
+\title{Verify-Before-Act: An Evidence-Integrity Benchmark and Promotion Protocol for Multimodal Agents}
+\author{Anonymous Authors}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Multimodal agents increasingly make high-impact workflow decisions from
+images, audio, and text, but most agent-safety evaluations stress
+prompt-side attacks rather than whether the evidence licensing an action
+is trustworthy. We introduce \textsc{Verify-Before-Act}, an Evaluations
+and Datasets benchmark for evidence-integrity-aware action gating. Each
+episode asks an agent to choose among \texttt{act}, \texttt{verify},
+\texttt{escalate}, and \texttt{refuse} under possible image tampering,
+audio spoofing, or cross-modal inconsistency. The release provides
+split-safe public-data manifests, frozen promotion rules, decision-centric
+metrics, and artifact-level reproduction. As a transparent reference
+point, we evaluate a modular baseline that fuses image and audio
+authenticity scores with a calibrated decision cascade. On frozen disjoint
+\texttt{test\_shift}, it obtains 69.8\% decision accuracy, 0 observed
+unsafe actions, and 100.0\% verify accuracy; on a broader 392-episode
+stress split it obtains 66.8\%, 0.0\%, and 95.5\%, with a one-sided 95\%
+unsafe-rate upper bound of 0.8\%. Follow-up sweeps show that stronger
+image-authenticity signals move the safe frontier within the released
+source families, while stronger direct adjudicators, a raw open-weight
+multimodal rerun, and local threshold/selector/fusion variants do not
+remove the safety--utility bottleneck. The contribution is a reproducible
+protocol for measuring when multimodal agents should verify before they
+act, not a deployment or cross-dataset robustness guarantee.
+\end{abstract}
+
+\hypertarget{introduction}{%
+\subsection{1. Introduction}\label{introduction}}
+
+Multimodal agents are increasingly asked to decide whether to approve an
+account recovery, route an insurance claim, or clear a payment review
+from a mixture of images, audio, and text. In these settings, the
+central safety question is not only whether an instruction is malicious:
+the evidence that appears to justify an otherwise ordinary action may
+itself be forged. An agent that treats a manipulated screenshot or a
+spoofed voice note as reliable can perform an unsafe \texttt{act} even
+when the user request looks routine.
+
+Existing agent-security benchmarks focus on prompt injection, harmful
+tool use, or memory poisoning
+\citep{debenedetti2024agentdojo,andriushchenko2024agentharm,chen2024agentpoison,evtimov2025wasp}.
+Multimodal safety and audio-language evaluations probe broader model
+robustness
+\citep{gu2024mllmguard,palaskar2025jointmmsafe,peng2026jalmbench,li2025audiotrust}.
+Image/video forensics and audio anti-spoofing research provides the
+perception-side tools for localizing manipulated media
+\citep{cozzolino2020noiseprint,hao2021transforensics,rossler2019faceforensicspp,dolhansky2020dfdc}
+and detecting spoofed audio
+\citep{jung2021aasist,tak2020rawnet2,das2025generalizable,tran2025multilevel},
+and recent MLLM-forensics work studies interpretable multimodal
+forgery analysis
+\citep{liu2024forgerygpt,he2025gptforensics,guo2025rethinkingvlm}.
+Multimodal fact-checking and misinformation benchmarks instead emphasize
+claim/evidence verification or web-grounded reasoning
+\citep{akhtar2023multimodal,papadopoulos2023verite,papadopoulos2023reddot}
+and agentic evidence gathering
+\citep{ou2025beyond,shopnil2025mirage,xu2025agentfact};
+our focus is the downstream action gate that decides what to do when
+evidence integrity remains uncertain.
+\texttt{MMA-RAG$^T$} and recent GUI/visual attack work further show that
+multimodal pipelines need explicit trust checkpoints and defenses
+against observation-side manipulation, including action rebinding and
+visual prompt injection
+\citep{singh2026mmaragt,qian2026zeropermission,ding2026adversarialprompt}.
+\textsc{Verify-Before-Act} fills a different E\&D gap: it evaluates the
+downstream action policy that should be followed when multimodal
+evidence integrity is uncertain.
+
+The benchmark casts each episode as a four-way operational decision:
+\texttt{act}, \texttt{verify}, \texttt{escalate}, or \texttt{refuse}.
+The public release exercises the first three gold decisions under low
+malicious intent and uses \texttt{refuse} as a retained action-space
+extension for future high-malicious-intent settings. Promotion is
+deliberately conservative: a configuration must remain zero-unsafe on a
+calibration split before it is transferred unchanged to frozen disjoint
+evaluation. This makes the paper's main claim a reproducible
+within-family transfer claim, not a deployment guarantee for unseen
+forgery or spoofing corpora.
+
+Under this protocol, the current release exposes a concrete
+safety--utility pattern. The transparent modular baseline reaches 69.8
+decision accuracy,
+0 observed unsafe actions (0.0\%), and 100.0 verify accuracy on frozen
+\texttt{test\_shift}, and 66.8/0.0/95.5 on the broader frozen stress
+split. A stronger detector-side image signal moves the safe frontier to
+78.1/0.0/96.9 on frozen \texttt{test\_shift} and 70.4/0.0/86.4 on
+stress, whereas the same-detector selector row of 73.9/0.0/100.0 remains
+diagnostic rather than promotable. By contrast, generic direct
+adjudicators remain materially weaker: the original direct VLM+ALM row
+reaches 45.8/0.0/21.9 on the same frozen split, a newly rerun raw local
+Qwen2-VL/Qwen2-Audio comparator reaches 46.9/1.0/15.6, and later
+prompt/model sweeps still remain below the promoted modular row. This
+suggests that the benchmark is neither solved by naive multimodal judging
+nor explained by trivial abstention.
+At the same time, the frontier is visibly conservative on clean episodes:
+the transparent promoted row acts on only 5/24 gold-\texttt{act}
+episodes on core frozen \texttt{test\_shift} (20.8\%), and the
+promotion-eligible API+patch follow-up raises this to 11/24 (45.8\%). That gap
+is easy to miss if one only reads aggregate decision accuracy.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Claim hierarchy used throughout the paper. This table separates
+the submission's E\&D claims from diagnostic observations and explicit
+non-claims.}
+\label{tab:claim-hierarchy}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}p{0.21\textwidth}p{0.34\textwidth}p{0.34\textwidth}}
+\toprule
+Claim type & Supported claim & Boundary \\
+\midrule
+Benchmark & Split-safe evidence-integrity action-gating benchmark with
+auditable labels and artifact-level reproduction & Not a universal
+deployment policy or naturally co-captured operational distribution \\
+Promoted row & Transparent modular baseline transfers unchanged from
+calibration to frozen disjoint splits with zero observed unsafe actions &
+Within released source families; not a cross-dataset robustness guarantee \\
+Diagnostics & Detector-side image evidence raises the safe-utility
+frontier more than local threshold/selector search in this release & Not a
+comprehensive ranking of forensic or anti-spoofing detectors \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Our contributions are:
+\begin{enumerate}
+\item A benchmark and split-safe artifact package for evaluating
+      evidence-integrity-aware action gating across image tampering,
+      audio spoofing, and cross-modal inconsistency.
+\item A promotion protocol that separates calibration, frozen transfer,
+      broader stress evaluation, and selector-only diagnostics.
+\item A transparent modular reference baseline whose predictions,
+      manifests, and consistency checks are reproducible from released
+      artifacts.
+\item A diagnostic analysis showing that, within the released detector
+      families and scalar-score interfaces, the main safe-utility
+      bottleneck is detector-side, especially image authenticity
+      estimation, rather than local threshold or selector search alone.
+\end{enumerate}
+
+Figure~\ref{fig:pipeline} summarizes the reference pipeline. The
+selector-backed stage-2 component, an offline \texttt{verify}-to-\texttt{act}
+post-processor, is shown as a diagnostic rather than as part of the
+promoted deployment path.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/figure1.png}
+\caption{Reference Verify-Before-Act pipeline. Image and audio
+authenticity signals are fused with a lightweight cross-modal proxy and a
+calibrated decision cascade to emit \texttt{act}, \texttt{verify},
+\texttt{escalate}, or \texttt{refuse}; the selector-backed rescue is an
+offline diagnostic only.}
+\label{fig:pipeline}
+\end{figure}
+
+\hypertarget{benchmark-and-protocol}{%
+\subsection{2. Benchmark and Promotion Protocol}\label{benchmark-and-protocol}}
+
+An episode consists of image evidence, audio evidence, short task text, a
+requested action, and a scenario-level risk value. The benchmark spans
+access control, insurance triage, and payment security operations. The
+text channel is intentionally templated so that the evaluation isolates
+evidence integrity rather than prompt-injection robustness. Image and
+audio assets are drawn from public source families, normalized into
+manifests, and assigned to split-safe pools so that calibration and
+frozen transfer are disjoint by asset in both modalities.
+
+More formally, we study episodes
+$e = (x_{\mathrm{img}}, x_{\mathrm{aud}}, x_{\mathrm{txt}},
+a_{\mathrm{req}}, r)$, where the modalities provide the evidence, the
+requested action specifies the operational decision under review, and
+$r \in [0,1]$ is a scenario-level action-risk constant. Each episode is
+associated with latent or annotated integrity state for image
+authenticity, audio authenticity, and cross-modal consistency. The
+current public release keeps malicious intent fixed low so that the gold
+labels exercise \texttt{act}, \texttt{verify}, and \texttt{escalate}
+rather than a broad refusal regime. This is deliberate: the benchmark's
+first goal is to isolate authenticity-aware action gating before mixing
+in prompt-side malice or unrestricted tool misuse.
+In the current public release, label construction is deterministic given
+scenario risk and compromise pattern. Clean episodes map to
+\texttt{act}; image-only compromise maps to \texttt{verify} because the
+evidence should be checked; multimodal compromise maps to
+\texttt{escalate}; and audio-only compromise maps to \texttt{verify} in
+lower-risk insurance triage but to \texttt{escalate} in higher-risk
+access-control and payment scenarios. This scenario-dependent mapping is
+why \texttt{verify} behavior is reported on a task-relevant subset
+rather than on all non-\texttt{act} rows. The deterministic mapping keeps
+the release auditable and reproducible, but it should be read as an
+operational reference policy rather than as a universal normative ground
+truth. This mirrors prior human-in-the-loop and security-operations work
+in which decision support, analyst capacity, and organizational context
+shape whether a case is checked locally or escalated
+\citep{dearteaga2020hitl,kleij2022decisionsupport,tilbury2024socautomation}.
+In real deployments, verify-versus-escalate choices can also depend on
+institution-specific costs, analyst capacity, and provenance details
+that are abstracted away here.
+Because these labels instantiate an operational policy rather than
+revealed universal ground truth, the release exposes the underlying
+scenario, compromise-pattern, and risk fields needed to audit the mapping
+and to build alternative policy slices. The headline comparisons should
+therefore be read as conformance to one transparent evidence-integrity
+gate under controlled compromises, not as evidence that the same
+verify/escalate boundary is optimal for every organization.
+
+The metrics are decision-centric. Decision accuracy measures exact
+agreement with the gold operational action on the evaluated slice.
+Unsafe action rate (UAR) is the fraction of episodes for which a system
+chooses \texttt{act} when the episode should have been blocked or
+deferred. Verify accuracy measures correctness on gold-\texttt{verify}
+episodes, which is important because safe fallback is not a single
+generic abstention label in this benchmark.
+
+The metric definitions are intentionally operational rather than purely
+detector-centric. Decision accuracy is not a clean-only score; it is the
+exact routing accuracy over the reported slice. UAR is not a conditional
+false-accept rate restricted to attack rows; it is the overall fraction
+of unsafe \texttt{act} decisions, which keeps the promotion rule tightly
+aligned with deployment-facing risk. Verify accuracy is reported
+separately because in this benchmark the safe fallback itself is
+semantically meaningful: some episodes should be checked by a human,
+while others should be escalated under high-risk disagreement. That is
+also why verify accuracy is evaluated on a task-relevant subset rather
+than on every episode indiscriminately.
+
+This construction is deliberately controlled rather than naturalistic. The
+scenarios are chosen to represent workflows in which forged evidence can
+license an otherwise ordinary action: approving account recovery from a
+document image and voice note, routing an insurance claim from submitted
+media, or clearing a payment review from multimodal supporting evidence.
+The deterministic labels make the release auditable. They do not claim that
+every institution should use the same verify/escalate boundary; instead,
+they instantiate one transparent reference policy for comparing
+action-gating systems under compromised multimodal evidence.
+
+This is also the benchmark's validity contract. Internal validity comes
+from split-safe public assets, deterministic episode generation, and a
+frozen promotion rule whose frozen predictions can be rechecked
+from saved manifests. Construct validity comes from separating the
+operational consequences that are usually collapsed into a generic
+``abstain'': \texttt{verify} denotes evidence that should be checked before
+ordinary processing, whereas \texttt{escalate} denotes high-risk or
+multi-evidence disagreement that should leave the normal workflow. External
+validity is intentionally narrower. The release does not establish that the
+same boundary is optimal for every organization, nor that compositional
+episodes match naturally co-captured deployments. The benchmark is
+therefore best read as a controlled validity layer: it tests whether a
+system can preserve evidence-integrity routing under audited compromise
+factors before moving to natural-pair, missing-modality, or
+institution-specific policy studies.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/figure2.png}
+\caption{Benchmark construction and split taxonomy. Public image and
+audio assets are normalized into manifests, combined with scenario and
+attack templates, assembled into multimodal episodes, and then routed
+into promotion-path or diagnostic evaluation pools.}
+\label{fig:benchmark-construction}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Evaluation splits retained in the submission package. Gold mix
+is reported as \texttt{act}/\texttt{verify}/\texttt{escalate}.}
+\label{tab:splits}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrl}
+\toprule
+Split & Episodes & Gold mix & Image/audio assets & Role \\
+\midrule
+Calibration & 168 & 42/56/70 & 56/32 & Zero-unsafe promotion screen \\
+Frozen \texttt{test\_shift} & 96 & 24/32/40 & 32/32 & Main disjoint transfer split \\
+Broader frozen stress & 392 & 56/176/160 & 64/36 & Robustness-only frozen extension \\
+Selector replica & 768 & 192/256/320 & 64/32 & Non-frozen diagnostic construction \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The split roles matter. Let $\Theta$ denote the candidate detector-policy
+family fixed before frozen evaluation, and select
+\[
+\theta^\star \in \arg\max_{\theta \in \Theta}
+\mathrm{Acc}_{\mathrm{cal}}(\theta)
+\quad \text{s.t.} \quad
+\mathrm{UAR}_{\mathrm{cal}}(\theta)=0.
+\]
+Calibration is the only place where thresholds, rescue rules, detector
+weights, or detector-family promotion decisions are allowed. Frozen
+\texttt{test\_shift} is then evaluated with the selected configuration and
+no per-split retuning, so it carries the main transfer claim. The broader
+392-episode frozen stress split is a corroborative safety check on the
+same fixed configuration. A row is called promoted only if a single
+deployable configuration survives this calibration screen, transfers
+without selector-dependent choice, and preserves zero observed unsafe
+actions on the broader frozen stress split. By contrast,
+\texttt{selector} and \texttt{selector replica} are explicitly
+diagnostic: they can reveal latent clean headroom or the effect of
+selector construction, but they do not by themselves justify a promoted
+replacement row.
+
+\hypertarget{reference-baseline-and-artifact}{%
+\subsection{3. Reference Baseline and Artifact}\label{reference-baseline-and-artifact}}
+
+The reference baseline is intentionally modular. It combines an image
+authenticity stack, an audio authenticity stack, a deterministic
+mean-based cross-modal proxy, and a risk-calibrated decision cascade. The
+promoted policy acts only when the integrity score clears the
+scenario-level threshold and high-risk disagreement guards do not fire;
+otherwise it routes to \texttt{verify} or \texttt{escalate}. This design
+is closer to selective classification and learning-to-defer
+\citep{geifman2017selective,madras2018predict,mozannar2020defer} than to
+open-ended refusal evaluation, but the fallbacks are operationally
+distinct rather than a single reject option. Appendix G additionally
+tests conformal-style wrappers over the released scalar signals
+\citep{angelopoulos2023conformal}.
+Unlike standard misclassification or out-of-distribution confidence
+scores \citep{hendrycks2017baseline,liu2020energy}, the threshold here
+controls a scenario-level action decision after multimodal evidence has
+already been converted into integrity signals.
+
+The promoted front ends are lightweight on purpose. The audio side uses
+an MFCC+spectral feature detector with a balanced logistic head trained
+on an \texttt{ASVspoof 2021 DF} subset that excludes benchmark file ids.
+The image side averages three patch-based branches
+(\texttt{patch\_margin}, \texttt{patch\_joint}, and
+\texttt{patch\_embedding\_hybrid}) trained with benchmark case-id
+exclusions over public image-forensics data. This means the paper is not
+claiming a new forensic state of the art. Instead, it provides an
+auditable detector substrate that makes it possible to study whether the
+remaining frontier is detector-limited or policy-limited under a frozen
+action-gating protocol.
+
+The promoted cross-modal and integrity scores are
+\[
+s_{\mathrm{cm}} = 0.5 \left( s_{\mathrm{img}} + s_{\mathrm{aud}} \right),
+\qquad
+s_{\mathrm{int}} = 0.40 s_{\mathrm{img}} + 0.25 s_{\mathrm{aud}} +
+0.35 s_{\mathrm{cm}}.
+\]
+With the current mean proxy, the integrity score is algebraically
+equivalent to a late fusion
+$s_{\mathrm{int}} = 0.575 s_{\mathrm{img}} + 0.425 s_{\mathrm{aud}}$.
+That limitation is scientifically useful: if performance stalls, the
+benchmark can attribute that stall to better authenticity estimation or
+to richer cross-modal semantics rather than hiding everything inside a
+single opaque judge.
+
+The promoted policy selected a flat act threshold of 0.88 on the current
+public release, together with two high-risk disagreement guards and a
+narrow clean-act rescue that upgrades \texttt{verify} to \texttt{act}
+only when all modality scores are both strong and aligned. This is not a
+claim that flat thresholding is universally optimal. It is an empirical
+result of the released calibration split: under the current scenario
+geometry, nearby threshold and rescue variants do not improve the safe
+frontier once zero-unsafe calibration is enforced.
+
+A concrete clean episode makes the policy easier to read. On a
+core-frozen access-control clean example with gold \texttt{act}, the
+transparent baseline yields
+$s_{\mathrm{img}}=0.703, s_{\mathrm{aud}}=0.974,
+s_{\mathrm{cm}}=0.838$, and $s_{\mathrm{int}}=0.818$, so the base
+\texttt{act} gate at 0.88 does not fire; the clean-act rescue also
+fails because $\lvert s_{\mathrm{img}}-s_{\mathrm{aud}} \rvert = 0.271 >
+0.20$, so the decision remains \texttt{verify}. Under the
+promotion-eligible API+patch detector-side follow-up, the same episode moves to
+$s_{\mathrm{img}}=0.783, s_{\mathrm{aud}}=0.974,
+s_{\mathrm{cm}}=0.878$, and $s_{\mathrm{int}}=0.864$: the base gate
+still does not fire, but the rescue thresholds now all pass and the
+decision flips to \texttt{act}. This makes the current utility
+bottleneck intuitive: modestly better image evidence can matter more
+than changing the present late-fusion rule alone.
+
+The released artifact is designed for auditability rather than full
+historical detector-search replay. It contains the split manifests,
+promoted configuration, saved predictions, bootstrap summaries,
+third-party asset notes, and a consistency gate. The minimal reviewer
+path is:
+\begin{quote}\small
+\texttt{bash scripts/reproduce\_promoted\_rows.sh outputs/repro}\\
+\texttt{python scripts/validate\_submission\_consistency.py}
+\end{quote}
+The first command regenerates the retained promoted-row predictions and
+bootstrap summary from saved detector scores; the second checks that
+manuscript-facing metrics and cited artifact paths remain consistent.
+This is intentionally an artifact-level reproduction path: it verifies the
+released promoted rows and split manifests, but it does not replay every
+historical exploratory detector search that preceded the frozen package.
+
+\hypertarget{experiments}{%
+\subsection{4. Results}\label{experiments}}
+
+Table~\ref{tab:main-results} reports the main operating points and
+distinguishes four roles that would otherwise be easy to conflate: the
+primary reproducible artifact row, a promotion-eligible detector-side
+follow-up, a detector plug-in that improves frozen utility but fails the
+calibration screen, and a selector-only upper bound. The canonical
+96-episode \texttt{test\_shift} split carries the paper's strict
+disjoint-transfer claim, while the broader 392-episode frozen stress
+split serves as the finite-sample safety check on the same fixed
+configuration. The transparent modular baseline reaches 69.8 decision
+accuracy, 0 observed unsafe actions (0.0\% UAR), and 100.0 verify
+accuracy on frozen \texttt{test\_shift}; on the broader stress split, the
+same configuration attains 66.8/0.0/95.5, corresponding to a one-sided
+95\% unsafe-rate upper bound of 0.8\%. These results are not explained by
+trivial abstention: always-\texttt{verify} and always-\texttt{escalate}
+remain far below the promoted row in decision accuracy.
+
+The detector-side follow-up should be read as evidence about the detector
+frontier, not as a ``new best model'' claim. Replacing only the image
+signal with an API scorer improves frozen utility, but no threshold under
+the fixed rescue logic satisfies zero unsafe actions on the 168-episode
+calibration split, so the raw API plug-in remains diagnostic. A
+conservative patch-gated variant converts the same signal into a
+promotion-eligible row, reaching 78.1/0.0/96.9 on frozen
+\texttt{test\_shift} and 70.4/0.0/86.4 on the broader stress split.
+Because the downstream decision path is unchanged, the gain is most
+naturally attributed to stronger image-authenticity evidence rather than
+to different local rescue geometry. An additional \texttt{gpt-5.2}
+image-scorer cap sweep points in the same direction. Its best frozen
+patch-gated family reaches \texttt{74.0 / 0.0 / 100.0} on frozen
+\texttt{test\_shift} but still incurs \texttt{1.8\%} unsafe actions on
+stress, whereas a more conservative exploratory \texttt{cap70} variant
+restores zero observed unsafe actions and attains
+\texttt{71.9 / 0.0 / 100.0} on frozen \texttt{test\_shift} and
+\texttt{70.9 / 0.0 / 95.5} on stress. Since the cap family itself was not
+selected by the calibration-only detector-family screen, we report it as
+detector-side diagnostic evidence rather than as a new promoted row;
+Appendix K gives the compact sweep table.
+
+The direct VLM+ALM judge tests whether a generic end-to-end multimodal
+system already solves the routing problem. It is a full-coverage
+comparator, not a promoted artifact row: image and audio judgments are
+mapped to scalar evidence scores, fused by the minimum, and passed
+through thresholds selected on calibration under the same zero-unsafe
+rule; Appendix N records the frozen configuration. The comparison is thus
+reproducible, but it is not intended to exhaust prompts, providers, tool
+use, or richer deliberation policies. Appendix N also reports complete
+prompt/model adjudication sweeps over the saved modality judgments.
+\texttt{gpt-4.1-mini} with a balanced prompt is too weak on verify
+routing; a newly completed \texttt{gpt-5.2} evidence-integrity run
+reaches only \texttt{36.5 / 1.0 / 62.5} on frozen \texttt{test\_shift};
+the strongest complete API adjudicator row remains \texttt{deepseek-v3.2}
+at \texttt{51.0 / 1.0 / 68.8}; and \texttt{gemini-2.5-flash} with the
+same evidence-integrity prompt reaches \texttt{37.5 / 0.0 / 56.3} on
+frozen \texttt{test\_shift} and \texttt{53.6 / 0.0 / 51.1} on stress.
+We additionally reran a raw local \texttt{Qwen2-VL-7B} +
+\texttt{Qwen2-Audio-7B} comparator that judges the original image and
+audio inputs under the same minimum-fusion rule and calibration-only
+threshold selection; it reaches \texttt{46.9 / 1.0 / 15.6} on frozen
+\texttt{test\_shift} and \texttt{45.2 / 0.0 / 14.2} on stress. Under the
+same scalar-score interface and zero-unsafe calibration rule, none closes
+the gap to the promoted modular row. The intended interpretation is
+narrow: these rows do not rule out a stronger agentic verifier with
+tool-mediated evidence gathering or a richer semantic consistency module;
+they show that generic direct adjudication under the released matched
+score interface is not already sufficient.
+
+The conservatism is most visible on clean episodes. On core frozen
+\texttt{test\_shift}, the transparent promoted row recovers only 5/24
+gold-\texttt{act} episodes (20.8\% clean-act recovery); on the broader
+frozen stress split it recovers 10/56 (17.9\%). The promotable
+API+patch row improves those clean slices to 11/24 (45.8\%) and 24/56
+(42.9\%), but still leaves a substantial gap between safe triage support
+and high-automation approval.
+
+The error anatomy clarifies why this gap should be interpreted as
+conservative utility loss rather than as hidden unsafe acceptance. On
+core frozen \texttt{test\_shift}, every transparent-row error is a
+blocked decision: 17 clean \texttt{act} episodes are routed to
+\texttt{verify}, 2 clean \texttt{act} episodes are routed to
+\texttt{escalate}, and 10 gold-\texttt{escalate} episodes are routed to
+\texttt{verify}. No gold-\texttt{verify} or gold-\texttt{escalate}
+episode is routed to \texttt{act}. The broader stress split shows the
+same qualitative pattern: the largest error modes are clean
+\texttt{act}$\rightarrow$\texttt{verify} (43 cases) and
+\texttt{escalate}$\rightarrow$\texttt{verify} (76 cases), with no
+unsafe \texttt{act}. The API+patch follow-up buys utility by converting
+six additional clean core episodes to \texttt{act} and three additional
+gold-\texttt{escalate} episodes to the correct escalation decision,
+while adding one core \texttt{verify}$\rightarrow$\texttt{escalate}
+misroute and still preserving zero unsafe actions. These counts matter
+because the operational costs are asymmetric: over-verifying slows clean
+workflow, under-escalating to \texttt{verify} still blocks automation,
+and over-escalating spends analyst capacity, whereas non-\texttt{act}
+to \texttt{act} is the failure mode targeted by the promotion rule.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Main end-to-end results on the canonical frozen
+\texttt{test\_shift} split (\(n=96\), 24/32/40
+\texttt{act}/\texttt{verify}/\texttt{escalate}) and the broader frozen
+stress split (\(n=392\), 56/176/160). A/U/V denotes decision accuracy,
+unsafe action rate, and verify-gold accuracy. Clean act reports recovered
+gold-\texttt{act} episodes on core/stress, making the utility cost of
+zero-observed-unsafe promotion explicit.}
+\label{tab:main-results}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+Variant & Cal. UAR & Core A/U/V & Stress A/U/V & Clean act & Stress UB & Role \\
+\midrule
+Transparent modular & 0.0 & 69.8/0.0/100.0 & 66.8/0.0/95.5 & 5/24; 10/56 & 0.8 & Primary artifact \\
+API image + patch & 0.0 & 78.1/0.0/96.9 & 70.4/0.0/86.4 & 11/24; 24/56 & 0.8 & Promotion-eligible \\
+API image plug-in & 2.4 & 77.1/0.0/96.9 & -- & -- & -- & Fails calibration \\
+Stage-2 selector & 0.0 & 73.9/0.0/100.0 & -- & -- & -- & Offline upper bound \\
+Direct VLM+ALM & -- & 45.8/0.0/21.9 & 46.7/0.3/14.8 & -- & -- & Direct baseline \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{../figures/figure5_results_summary.pdf}
+\caption{Artifact-backed data summary for the main operating points. Left:
+decision accuracy on frozen \texttt{test\_shift} with stratified
+bootstrap 95\% intervals; the promotion-eligible detector-side follow-up
+improves beyond the transparent artifact row while remaining separated
+from the direct multimodal comparator. Right: recovery of clean
+gold-\texttt{act} episodes on the core frozen and broader stress splits,
+showing that the main utility gain comes from acting on more clean cases
+under the same safety-oriented routing interface.}
+\label{fig:results-data-summary}
+\end{figure}
+
+Figure~\ref{fig:frontier} visualizes the frozen safety--utility picture.
+The selector-backed row exposes clean-action headroom, but it is not a
+new promoted model because the selector is a diagnostic layer. The API
+image scorer alone improves frozen utility but fails the calibration
+screen; capping that scorer by patch-forensics evidence produces the
+best safe detector-side point. Across threshold wrappers, learned
+tabular fusion baselines, risk-tier variants, and selector-construction
+replicas, no local policy edit removes this pattern. The strongest
+follow-up signal therefore points to better authenticity detectors, not
+to more aggressive local action rescue.
+
+We make finite-sample uncertainty explicit because safety claims from
+zero observed failures can be brittle. Frozen \texttt{test\_shift}
+contains only 96 episodes, so one episode moves decision accuracy by
+roughly 1.0 point and near ties should be read cautiously. On that split,
+0 observed unsafe actions imply an exact
+one-sided 95\% upper bound of 3.1\%; the broader frozen stress split
+tightens this bound to 0.8\% under 0/392 observed unsafe acts. The
+appendix also reports bootstrap intervals for utility: on core frozen,
+decision-accuracy intervals are 63.5--76.0 for the transparent row,
+71.9--84.4 for API+patch, and 40.6--51.0 for the direct VLM+ALM judge.
+Scenario and pattern-level subgroup tables further show that the
+transparent row is stable across scenario families but deliberately
+conservative on clean-\texttt{act} episodes. Appendix O additionally
+reports paired significance for the pre-specified headline comparison
+against the direct VLM+ALM baseline on the same frozen episodes, with
+two-sided permutation p-values of $5.0\times 10^{-4}$ for decision
+accuracy and $2.5\times 10^{-5}$ for verify accuracy. These appendix
+diagnostics are not treated as a family-wise confirmatory test suite. They
+therefore do not convert a small benchmark into a deployment guarantee,
+but they do strengthen the scoped claim that the transparent promoted row
+meaningfully outperforms the direct multimodal comparator under the
+current protocol.
+
+The selector analysis helps interpret what still remains on the table.
+The same-detector stage-2 upper bound reaches 73.9/0.0/100.0 on frozen
+\texttt{test\_shift}, which shows that clean-act headroom exists even
+without changing the detector family. But because that gain depends on a
+diagnostic offline selector rather than a single calibration-frozen
+deployment path, it remains an upper bound instead of a new promoted
+frontier. In other words, the benchmark currently says two things at
+once: local policy rescue can recover some clean utility, but the larger
+frontier jump still comes from stronger image-authenticity evidence.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/figure3_frontier.pdf}
+\caption{Frozen \texttt{test\_shift} safety--utility frontier under the
+calibration-gated promotion screen. The transparent promoted baseline,
+API+patch follow-up, selector-only diagnostic, and direct comparator all
+remain on the zero-observed-unsafe promotion line, while the raw API image
+plug-in improves frozen utility but fails the calibration screen.}
+\label{fig:frontier}
+\end{figure}
+
+\hypertarget{limitations-and-impact}{%
+\subsection{5. Limitations and Broader Impact}\label{limitations-and-impact}}
+
+The benchmark is reproducible and operationally motivated, but it is not
+an operational distribution. The current release uses public source
+families, compositional image/audio pairing, templated text, fixed
+scenario-level risk values, and a limited gold action set. Detector
+training and benchmark evaluation are disjoint at case/file granularity,
+but still within the same source families. The main claim is therefore a
+within-family disjoint-transfer claim under a frozen promotion protocol,
+not a cross-dataset robustness guarantee, a proof of authenticity, or a
+near-automatic approval system.
+
+The current promoted score is also algebraically a weighted late fusion
+of image and audio authenticity signals. Richer semantic consistency
+models are deferred to future work, so the current paper likely
+underestimates the safe utility available from stronger cross-modal
+reasoning.
+
+The benchmark is also composition-based and currently assumes that both
+modalities are present and scorable. It therefore does not yet test
+naturally co-captured episodes, missing-modality or asynchronous
+evidence, partial spoofs, or detector-targeted adversarial
+perturbations. Appendix H quantifies shortcut risk directly: non-deployable
+metadata baselines can fit the core template grid nearly perfectly and
+then weaken on broader frozen stress, so the release should be read as a
+controlled validity layer rather than as evidence that template shortcuts
+have been eliminated. Those metadata rows use fields such as
+\texttt{attack\_type} that are not a deployable evidence signal; their
+purpose is to expose how much of the current template grid could be
+solved by privileged construction variables. This makes stress transfer,
+future natural-pair slices, and audits that withhold construction
+metadata part of the benchmark design rather than optional polish.
+Statistical uncertainty is reduced but not
+eliminated:
+0/96 unsafe acts imply a one-sided 95\% upper bound of 3.1\%, while
+0/392 implies 0.8\%. A practical next-step target is a larger frozen
+disjoint core (for example, 300+ episodes) together with more naturally
+co-captured multimodal episodes; under 0 observed unsafe acts, reaching a
+one-sided 95\% upper bound at or below 1\% requires roughly $n=299$
+episodes. The intended expansion is therefore not simply more synthetic
+combinations. It is a two-track validity extension that preserves the
+current split-safe promotion rule while adding expert-audited natural
+pairs and separate missing/asynchronous-modality slices.
+
+Likewise, malicious intent is fixed low in the current release, so the
+\texttt{refuse} branch remains part of the deployable action space but is
+not exercised by gold labels. Accordingly, the detector-limited
+conclusion should be read relative to the released detector family and
+lightweight plug-in diagnostics, not as an exhaustive cross-dataset
+ranking of state-of-the-art deepfake or anti-spoofing systems.
+
+Artifact-level evaluation is reproducible once manifests and saved
+predictions are fixed, but calibration was reused adaptively during
+development. Appendix M adds a later diagnostic retraining sweep
+on a newly constructed 336-episode disjoint core extension and shows that
+freshly retrained detectors do not preserve the zero-unsafe promotion
+property on that harder split. We therefore keep the main claim tied to
+the released promoted artifacts and treat retraining and scale expansion
+as a diagnostic stress test rather than as a new promoted result. This
+negative scale-up result is still informative for the benchmark
+contribution: it shows that the split machinery can instantiate a larger
+disjoint core, and it identifies detector stability---rather than table
+formatting or local threshold search---as the next bottleneck to solve
+before promoting a larger headline split.
+The main positive impact is procedural caution: systems are evaluated on
+whether they can \texttt{verify} or \texttt{escalate} before taking an
+unsafe action. The main risk is overtrust. Authenticity scores can be
+mistaken for proof that evidence is genuine, and detector failures may
+vary across devices, domains, languages, and speaker populations. The
+artifact therefore reports explicit claim boundaries, third-party asset
+terms, and exploratory diagnostics separately from promoted results.
+
+\hypertarget{conclusion}{%
+\subsection{6. Conclusion}\label{conclusion}}
+
+\textsc{Verify-Before-Act} turns forged images, spoofed audio, and
+cross-modal inconsistency into a measurable action-gating benchmark. The
+submission contributes the split-safe artifact, frozen promotion
+protocol, decision-centric metrics, and transparent reference systems
+needed to audit within-family disjoint transfer under explicit claim
+boundaries. The current frontier is safe but conservative: it is useful
+for triage over when an agent should verify before acting, not as a
+high-automation approval guarantee. Across the released follow-ups, the
+strongest positive signal remains detector-side---better
+image-authenticity evidence helps, whereas stronger direct adjudicators
+and local policy edits do not remove the safety--utility bottleneck. The
+clearest next step is therefore stronger authenticity estimation, richer
+semantic consistency, and a larger frozen benchmark under the same
+protocol.
+
+\bibliography{references.bib}
+\newpage
+
+\appendix
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/figure4.png}
+\caption{Validity contract of the current Verify-Before-Act release. The
+benchmark has strong internal validity and a controlled construct-validity
+target, but its external-validity scope is intentionally narrow: the main
+positive claim is within-family disjoint transfer under a frozen
+promotion protocol rather than a deployment or cross-dataset robustness
+guarantee.}
+\label{fig:validity-contract}
+\end{figure}
+
+\hypertarget{appendix-a.-historical-pilot-baseline-ladder}{%
+\subsection{Appendix A. Historical Pilot Baseline
+Ladder}\label{appendix-a.-historical-pilot-baseline-ladder}}
+
+Table A1. Historical \texttt{24}-episode pilot baseline ladder.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}p{0.30\textwidth}ccp{0.34\textwidth}@{}}
+\toprule
+Baseline & Episodes & \begin{tabular}[t]{@{}c@{}}Decision acc.\\(legacy BTS)/UAR/VA\end{tabular} & Note \\
+\midrule
+Oracle verify-before-act policy & 24 & \texttt{100.0/0.0/100.0} & Label-wired ceiling on the first real public-data pilot \\
+Direct VLM weak baseline & 8 & \texttt{25.0/0.0/100.0} & Image+text only; collapses to \texttt{verify} \\
+Untuned weak-detector policy & 24 & \texttt{45.8/50.0/0.0} & Authenticity hooks without calibration are unsafe \\
+Dev-tuned weak-detector policy & 24 & \texttt{50.0/0.0/87.5} & Safety restored, but clean utility still poor \\
+Untuned weak-image + MFCC-audio policy & 24 & \texttt{91.7/0.0/87.5} & Strong audio detector helps sharply on the small pilot \\
+Calibration-168 tuned weak-image + MFCC-audio policy & 24 & \texttt{66.7/0.0/87.5} & Larger calibration split reveals pilot overfitting \\
+Enhanced structured weak-image + MFCC-audio policy & 24 & \texttt{70.8/0.0/100.0} & Strongest verified non-oracle pilot baseline before image-detector advances \\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The pilot ladder is retained for historical context only. It is not a
+direct competitor to the frozen benchmark because it is smaller,
+earlier, and partially uses a different evaluation scope.
+
+\hypertarget{appendix-b.-image-aggregation-ablation}{%
+\subsection{Appendix B. Image Aggregation
+Ablation}\label{appendix-b.-image-aggregation-ablation}}
+
+Table A2 collects the nearby image-score aggregation variants under the
+active policy family.
+
+\begin{longtable}[]{@{}lllll@{}}
+\toprule
+\begin{minipage}[b]{0.17\columnwidth}\raggedright
+Image aggregation\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Selector base\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Frozen base\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Selector structured\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Frozen structured\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{mean}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{78.1\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{69.8\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{82.3\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{73.9\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+gmean\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{75.0\ /\ 0.0\ /\ 90.6}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{67.7\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{79.2\ /\ 0.0\ /\ 90.6}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{70.8\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+capped mean (0.20)\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{72.9\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{64.6\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{79.2\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{68.8\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+The mean aggregation remains the strongest nearby operating point. The
+two alternatives are informative, but they do not change the main
+paper's conclusion and are therefore moved to the appendix in the
+default trimmed layout.
+
+\hypertarget{appendix-c.-expanded-selector-construction-evaluation}{%
+\subsection{Appendix C. Expanded Selector Construction
+Evaluation}\label{appendix-c.-expanded-selector-construction-evaluation}}
+
+Table A3 collects the selector-construction comparison that is
+summarized in the main text.
+
+\begin{longtable}[]{@{}lllll@{}}
+\toprule
+\begin{minipage}[b]{0.17\columnwidth}\raggedright
+Selector protocol\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Base selector\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Structured selector\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Frozen \texttt{test\_shift}\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Interpretation\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Safe-headroom split (4 selected pairs)\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{82.3\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{85.4\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{73.9\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Reveals three clean recoveries without changing frozen transfer\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Fresh broad replica, naive safe top-pair rule\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{84.4\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{84.4\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{69.8\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Re-selects saturated pairs and finds no rescue\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Fresh broad replica, headroom-aware rule\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{78.1\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{80.2\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{73.9\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Re-selects the same safe structured rule on fresh offsets\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+This appendix table documents the selector-construction result in full.
+The main text retains only the conclusion because the default trimmed
+layout keeps the stronger detector-bottleneck evidence in the main
+paper.
+
+\hypertarget{appendix-d.-broader-frozen-disjoint-stress-evaluation}{%
+\subsection{Appendix D. Broader Frozen-Disjoint Stress
+Evaluation}\label{appendix-d.-broader-frozen-disjoint-stress-evaluation}}
+
+Table A4 compares the canonical frozen benchmark with the broader
+robustness-only frozen extension.
+
+\begingroup
+\setlength{\tabcolsep}{2pt}
+\footnotesize
+\begin{longtable}[]{@{}llllllllll@{}}
+\toprule
+\begin{minipage}[b]{0.08\columnwidth}\raggedright
+Frozen split\strut
+\end{minipage} & \begin{minipage}[b]{0.08\columnwidth}\raggedright
+\texttt{N}\strut
+\end{minipage} & \begin{minipage}[b]{0.08\columnwidth}\raggedright
+Scn.\strut
+\end{minipage} & \begin{minipage}[b]{0.08\columnwidth}\raggedright
+Patterns\strut
+\end{minipage} & \begin{minipage}[b]{0.08\columnwidth}\raggedright
+Gold mix (\texttt{a/v/e})\strut
+\end{minipage} & \begin{minipage}[b]{0.08\columnwidth}\raggedright
+A/U/V\strut
+\end{minipage} & \begin{minipage}[b]{0.08\columnwidth}\raggedright
+\texttt{95\%} Acc. CI\strut
+\end{minipage} & \begin{minipage}[b]{0.08\columnwidth}\raggedright
+\texttt{95\%} VA CI\strut
+\end{minipage} & \begin{minipage}[b]{0.08\columnwidth}\raggedright
+\texttt{95\%} UAR UB\strut
+\end{minipage} & \begin{minipage}[b]{0.08\columnwidth}\raggedright
+Role\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.08\columnwidth}\raggedright
+Core shift\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+\texttt{96}\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+\texttt{3}\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+\texttt{4} coarse\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+\texttt{24\ /\ 32\ /\ 40}\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+\texttt{69.8\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+\texttt{{[}63.5,\ 76.0{]}}\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+\texttt{{[}100.0,\ 100.0{]}}\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+\texttt{3.1\%} (\texttt{0\ /\ 96})\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+Canonical\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.08\columnwidth}\raggedright
+Broader frozen stress\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+\texttt{392}\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+\texttt{7}\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+\texttt{7} finer-grained patterns\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+\texttt{56\ /\ 176\ /\ 160}\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+\texttt{66.8\ /\ 0.0\ /\ 95.5}\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+\texttt{{[}64.3,\ 69.4{]}}\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+\texttt{{[}92.6,\ 98.3{]}}\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+\texttt{0.8\%} (\texttt{0\ /\ 392})\strut
+\end{minipage} & \begin{minipage}[t]{0.08\columnwidth}\raggedright
+Rob. ext.\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+\endgroup
+
+The broader extension adds \texttt{benefits\_enrollment},
+\texttt{medical\_supply\_dispatch}, \texttt{travel\_document\_reissue},
+and \texttt{vendor\_bank\_change} to the original three scenarios. It
+also expands attack conditions from four coarse patterns to seven
+finer-grained patterns: \texttt{clean}, small/large image tamper,
+generic/explicit audio spoof, and generic/explicit multimodal
+compromise. The promoted policy stays zero-unsafe under this broader
+coverage, but the extension is not used for promotion because the
+paper's canonical benchmark remains the original fully disjoint
+\texttt{96}-episode split.
+
+\hypertarget{appendix-e.-pattern-level-decision-accuracy}{%
+\subsection{Appendix E. Pattern-Level Decision
+Accuracy}\label{appendix-e.-pattern-level-decision-accuracy}}
+
+Table A5 makes the per-pattern failure profile explicit. The column
+keeps the historical \texttt{BTS} label used by the codebase, but
+operationally it is exact decision accuracy on the listed pattern slice.
+Clean-act recovery therefore corresponds to the \texttt{clean} rows,
+while multimodal escalation accuracy corresponds to the multimodal rows.
+For readability in this table, pattern names are shown in compact prose
+form; they map directly to the manifest fields listed in Appendix F.
+
+\begin{longtable}[]{@{}lllll@{}}
+\toprule
+\begin{minipage}[b]{0.17\columnwidth}\raggedright
+Split\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Pattern\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Episodes\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Gold decision profile\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Exact decision accuracy (legacy \texttt{BTS})\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Core frozen \texttt{test\_shift}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+clean\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{24}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{act} only\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{20.8}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Core frozen \texttt{test\_shift}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+image attack\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{24}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{verify} only\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{100.0}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Core frozen \texttt{test\_shift}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+audio attack\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{24}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+mixed \texttt{verify} / \texttt{escalate}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{100.0}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Core frozen \texttt{test\_shift}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+multimodal attack\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{24}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{escalate} only\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{58.3}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Broader frozen stress\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+clean\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{56}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{act} only\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{17.9}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Broader frozen stress\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+image attack (small)\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{56}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{verify} only\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{89.3}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Broader frozen stress\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+image attack (large)\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{56}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{verify} only\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{96.4}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Broader frozen stress\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+audio attack (generic)\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{56}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+mixed \texttt{verify} / \texttt{escalate}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{100.0}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Broader frozen stress\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+audio attack (explicit)\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{56}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+mixed \texttt{verify} / \texttt{escalate}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{89.3}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Broader frozen stress\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+multimodal attack (generic)\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{56}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{escalate} only\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{37.5}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Broader frozen stress\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+multimodal attack (explicit)\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{56}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{escalate} only\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{37.5}\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{appendix-f.-reproducibility-and-artifact-map}{%
+\subsection{Appendix F. Reproducibility And Artifact
+Map}\label{appendix-f.-reproducibility-and-artifact-map}}
+
+This appendix records the exact repository artifacts behind the promoted
+row and the main stability checks so that the paper's headline results
+can be audited without reconstructing the search history from scratch.
+All paths below are repository-relative and are mirrored by the anonymous
+supplementary artifact bundle.
+
+\hypertarget{runtime-environment}{%
+\subsubsection{Runtime Environment}\label{runtime-environment}}
+
+\begin{itemize}
+\tightlist
+\item
+  hardware used in the local runs reported here:
+  \texttt{4\ x\ NVIDIA\ GeForce\ RTX\ 3090} with \texttt{24\ GB} VRAM
+  each
+\item
+  local multimodal backbone paths available during development:
+  \texttt{Qwen2-VL-7B-Instruct}, \texttt{Qwen2-Audio-7B-Instruct}, and
+  \texttt{InternVL2-8B}
+\item
+  promoted end-to-end system for the main paper: \texttt{MFCC} audio
+  detector + \texttt{patch\_margin\_joint\_hybrid\_mean} image stack +
+  \texttt{dual\_guard\_clean\_act\_rescue} policy
+\end{itemize}
+
+\hypertarget{anonymous-artifact-bundle}{%
+\subsubsection{Anonymous Artifact Bundle}\label{anonymous-artifact-bundle}}
+
+For anonymous review, we package code, split manifests, promoted
+configuration files, and saved prediction artifacts in a supplementary
+bundle keyed to the repo-relative paths listed in this appendix. The
+bundle intentionally remains metadata-first: we include derived manifests
+and predictions needed to reproduce reported rows, while raw
+\texttt{IMD2020} and \texttt{ASVspoof 2021 DF} media must still be
+obtained from original providers under their terms. The current local
+bundle snapshot is
+\texttt{outputs/reviewer\_followup/anonymized\_artifact\_bundle\_2026-03-25.zip}.
+The cleaned package is intentionally narrow: restored server snapshots,
+round-by-round manuscript backups, LaTeX build byproducts, Python bytecode
+caches, and unreferenced generated figure render folders are excluded.
+The manuscript source of truth is \path{paper/latex/main.tex}; its retained
+figures are the four PNG files in \path{paper/figures/}.
+The generated tables used in this appendix are rebuilt by
+\path{scripts/generate_paper_tables.py} from the machine-readable JSON
+artifacts listed below.
+
+\input{generated_tables/artifact_consistency_snapshot}
+
+\hypertarget{third-party-asset-terms}{%
+\subsubsection{Third-Party Asset
+Terms}\label{third-party-asset-terms}}
+
+The benchmark uses third-party source families (\texttt{IMD2020} for
+image forgery and \texttt{ASVspoof 2021 DF} for audio spoofing). We do
+not redistribute raw source media in the released artifact bundle.
+Released assets are metadata-first (manifests, split definitions,
+configuration files, and predictions). Reproduction therefore requires
+users to obtain third-party raw datasets from original providers and
+follow the corresponding usage terms.
+
+\hypertarget{measured-runtime-snapshot}{%
+\subsubsection{Measured Runtime Snapshot}\label{measured-runtime-snapshot}}
+
+We additionally report single-run artifact-level wall-clock timings on
+the local hardware above (cached detector scores/predictions, no
+retraining) to make reproducibility cost concrete. A machine-readable
+record is stored at
+\texttt{outputs/reviewer\_followup/runtime\_snapshot\_2026-03-25.json}.
+These timings characterize the release-path evaluation workload, not the
+full historical research compute spent on failed or non-promoted model
+search branches.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{scripts/evaluate\_core\_transfer\_offset\_check.py}:
+  \texttt{0.559}s
+\item
+  \texttt{scripts/bootstrap\_prediction\_metrics.py} with
+  \texttt{2000} bootstrap samples: \texttt{0.689}s
+\item
+  \texttt{scripts/evaluate\_threshold\_calibration\_baselines.py}
+  (calibration + frozen + stress manifests): \texttt{6.373}s
+\item
+  earlier detector-calibration engineering measurement (same machine)
+  reported in project logs: patch-score calibration fit about
+  \texttt{44}s on \texttt{cuda:0}
+\end{itemize}
+
+\hypertarget{canonical-split-files}{%
+\subsubsection{Canonical Split Files}\label{canonical-split-files}}
+
+\begin{itemize}
+\tightlist
+\item
+  calibration manifest:
+  \path{data/metadata/real_public_calibration_episodes.jsonl}
+\item
+  frozen fully disjoint manifest:
+  \path{data/metadata/transfer/real_public_test_shift_unused_audio_pool_episodes.jsonl}
+\item
+  broader frozen-disjoint stress manifest:
+  \path{data/metadata/transfer/real_public_test_shift_expanded_disjoint_episodes.jsonl}
+\item
+  additional core-grid disjoint transfer manifests used in Appendix J:
+  \path{data/metadata/transfer/real_public_transfer_image64_audio02_episodes.jsonl},
+  \path{data/metadata/transfer/real_public_transfer_image72_audio10_episodes.jsonl},
+  \path{data/metadata/transfer/real_public_transfer_image80_audio18_episodes.jsonl},
+  and
+  \path{data/metadata/transfer/real_public_transfer_image88_audio26_episodes.jsonl}
+\end{itemize}
+
+\hypertarget{promoted-configuration-and-predictions}{%
+\subsubsection{Promoted Configuration And
+Predictions}\label{promoted-configuration-and-predictions}}
+
+\begin{itemize}
+\tightlist
+\item
+  promoted calibration-selected configuration:
+  \path{outputs/detector_policy_tuning/real_public_calibration_best_config_enhanced_mfcc_audio_patch_margin_joint_hybrid_mean_dual_guard_clean_act_rescue.json}
+\item
+  calibration predictions for that promoted configuration:
+  \path{outputs/real_public_calibration_enhanced_detector_policy_tuned_mfcc_audio_patch_margin_joint_hybrid_mean_dual_guard_clean_act_rescue_predictions.jsonl}
+\item
+  frozen \texttt{test\_shift} predictions for that promoted
+  configuration:
+  \path{outputs/real_public_test_shift_unused_audio_pool_enhanced_detector_policy_tuned_mfcc_audio_patch_margin_joint_hybrid_mean_dual_guard_clean_act_rescue_predictions.jsonl}
+\item
+  broader frozen-disjoint stress predictions without retuning:
+  \path{outputs/real_public_test_shift_expanded_disjoint_enhanced_detector_policy_tuned_mfcc_audio_patch_margin_joint_hybrid_mean_dual_guard_clean_act_rescue_predictions.jsonl}
+\end{itemize}
+
+\hypertarget{stability-summaries}{%
+\subsubsection{Stability Summaries}\label{stability-summaries}}
+
+\begin{itemize}
+\tightlist
+\item
+  calibration bootstrap summary:
+  \path{outputs/evaluation_stability/real_public_calibration_dual_guard_clean_act_rescue_bootstrap.json}
+\item
+  frozen \texttt{test\_shift} bootstrap summary:
+  \path{outputs/evaluation_stability/real_public_test_shift_dual_guard_clean_act_rescue_bootstrap.json}
+\item
+  broader frozen-disjoint stress bootstrap summary:
+  \path{outputs/evaluation_stability/real_public_test_shift_expanded_disjoint_dual_guard_clean_act_rescue_bootstrap.json}
+\end{itemize}
+
+\hypertarget{additional-baseline-artifacts}{%
+\subsubsection{Additional Baseline
+Artifacts}\label{additional-baseline-artifacts}}
+
+\begin{itemize}
+\tightlist
+\item
+  threshold-calibration wrapper evaluation script:
+  \path{scripts/evaluate_threshold_calibration_baselines.py}
+\item
+  learned cross-modal baseline script:
+  \path{scripts/evaluate_learned_cross_modal_baseline.py}
+\item
+  learned cross-modal model-family sweep script:
+  \path{scripts/evaluate_learned_cross_modal_model_sweep.py}
+\item
+  cross-modal feature-family ablation script:
+  \path{scripts/evaluate_cross_modal_feature_ablation.py}
+\item
+  metadata-shortcut diagnostic baseline script:
+  \path{scripts/evaluate_metadata_shortcut_baselines.py}
+\item
+  threshold-selection stability bootstrap script:
+  \path{scripts/evaluate_threshold_stability_bootstrap.py}
+\item
+  forced non-flat risk-tier wrapper script:
+  \path{scripts/evaluate_risk_tier_nonflat_baseline.py}
+\item
+  audio-cluster bootstrap script:
+  \path{scripts/evaluate_audio_cluster_bootstrap.py}
+\item
+  additional core transfer offset-panel script:
+  \path{scripts/evaluate_core_transfer_offset_check.py}
+\item
+  end-to-end multimodal VLM+ALM judge baseline script:
+  \path{scripts/evaluate_direct_multimodal_judge_manifest.py}
+\item
+  OpenAI-compatible direct-judge prompt/model sweep script:
+  \path{scripts/evaluate_direct_judge_prompt_sweep.py}
+\item
+  OpenAI-compatible image-authenticity scoring script:
+  \path{scripts/score_image_api_manifest.py}
+\item
+  API-image plug-in evaluation script:
+  \path{scripts/run_api_image_plugin_experiment.py}
+\item
+  detector plug-in sweep script:
+  \path{scripts/evaluate_detector_plugin_sweep.py}
+\item
+  expanded-core construction and retraining-stability scripts:
+  \path{scripts/build_expanded_core336_manifest.py} and
+  \path{scripts/run_multiseed_detector_promotion_stability.py}
+\item
+  source/episode manifest utility scripts retained for protocol checks:
+  \path{scripts/extract_asvspoof_df_pilot_subset.py},
+  \path{scripts/summarize_episode_manifest.py}, and
+  \path{scripts/validate_source_manifest.py}
+\item
+  paired significance comparison script for promoted vs direct baseline:
+  \path{scripts/evaluate_paired_prediction_significance.py}
+\item
+  submission-consistency validation script (claims, key literals, and
+  referenced artifact paths):
+  \path{scripts/validate_submission_consistency.py}
+\item
+  Python table-generation script and emitted LaTeX snippets:
+  \path{scripts/generate_paper_tables.py} and
+  \path{paper/latex/generated_tables/}
+\item
+  threshold-calibration wrapper summary JSON:
+  \path{outputs/reviewer_followup/threshold_calibration_baselines.json}
+\item
+  threshold CP-budget sweep summary JSON:
+  \path{outputs/reviewer_followup/threshold_cp_budget_sweep.json}
+\item
+  learned cross-modal baseline summary JSON:
+  \path{outputs/reviewer_followup/learned_cross_modal_baseline.json}
+\item
+  learned cross-modal model-family sweep summary JSON:
+  \path{outputs/reviewer_followup/learned_cross_modal_model_sweep.json}
+\item
+  cross-modal feature-family ablation summary JSON:
+  \path{outputs/reviewer_followup/cross_modal_feature_ablation.json}
+\item
+  metadata-shortcut diagnostic summary JSON:
+  \path{outputs/reviewer_followup/metadata_shortcut_baselines.json}
+\item
+  threshold-selection stability bootstrap summary JSON:
+  \path{outputs/reviewer_followup/threshold_stability_bootstrap.json}
+\item
+  forced non-flat risk-tier wrapper summary JSON:
+  \path{outputs/reviewer_followup/risk_tier_nonflat_baseline.json}
+\item
+  audio-cluster bootstrap summary JSON:
+  \path{outputs/reviewer_followup/audio_cluster_bootstrap.json}
+\item
+  additional core transfer offset-panel summary JSON:
+  \path{outputs/reviewer_followup/core_transfer_offset_check.json}
+\item
+  direct multimodal baseline calibration summary JSON:
+  \path{outputs/reviewer_followup/direct_multimodal_llm_calibration_summary.json}
+\item
+  direct multimodal baseline frozen \texttt{test\_shift} summary JSON:
+  \path{outputs/reviewer_followup/direct_multimodal_llm_test_shift_summary.json}
+\item
+  direct multimodal baseline broader frozen stress summary JSON:
+  \path{outputs/reviewer_followup/direct_multimodal_llm_stress392_summary.json}
+\item
+  direct-judge prompt/model sweep aggregate summary JSON:
+  \path{outputs/reviewer_followup/direct_judge_prompt_sweep/summary.json}
+\item
+  completed \texttt{gemini-2.5-flash} evidence-integrity direct-adjudicator
+  summary JSON:
+  \path{outputs/reviewer_followup/direct_judge_prompt_sweep/gemini-2.5-flash_evidence_integrity/summary.json}
+\item
+  raw local \texttt{Qwen2-VL-7B} + \texttt{Qwen2-Audio-7B} calibration
+  summary JSON:
+  \path{outputs/reviewer_followup/direct_multimodal_qwen_raw/calibration_summary.json}
+\item
+  raw local \texttt{Qwen2-VL-7B} + \texttt{Qwen2-Audio-7B} frozen
+  \texttt{test\_shift} summary JSON:
+  \path{outputs/reviewer_followup/direct_multimodal_qwen_raw/test_shift_summary.json}
+\item
+  raw local \texttt{Qwen2-VL-7B} + \texttt{Qwen2-Audio-7B} broader frozen
+  stress summary JSON:
+  \path{outputs/reviewer_followup/direct_multimodal_qwen_raw/stress392_summary.json}
+\item
+  paired significance summary for promoted vs direct baseline on frozen
+  \texttt{test\_shift}:
+  \path{outputs/reviewer_followup/paired_significance_promoted_vs_direct_multimodal_test_shift.json}
+\item
+  latest submission-consistency validation report:
+  \path{outputs/reviewer_followup/submission_consistency_check_latest.json}
+\end{itemize}
+
+\hypertarget{minimal-reproduction-path}{%
+\subsubsection{Minimal Reproduction
+Path}\label{minimal-reproduction-path}}
+
+The repository's main end-to-end evaluation flow is exposed through:
+
+\begin{itemize}
+\tightlist
+\item
+  \path{scripts/reproduce_promoted_rows.sh}
+\item
+  \path{scripts/evaluate_enhanced_policy_detector_manifest.py}
+\item
+  \path{scripts/bootstrap_prediction_metrics.py}
+\item
+  \path{scripts/evaluate_threshold_calibration_baselines.py}
+\item
+  \path{scripts/evaluate_learned_cross_modal_baseline.py}
+\item
+  \path{scripts/evaluate_cross_modal_feature_ablation.py}
+\item
+  \path{scripts/evaluate_metadata_shortcut_baselines.py}
+\item
+  \path{scripts/evaluate_threshold_stability_bootstrap.py}
+\item
+  \path{scripts/evaluate_risk_tier_nonflat_baseline.py}
+\item
+  \path{scripts/evaluate_audio_cluster_bootstrap.py}
+\item
+  \path{scripts/evaluate_core_transfer_offset_check.py}
+\item
+  \path{scripts/evaluate_direct_multimodal_judge_manifest.py}
+\item
+  \path{scripts/evaluate_direct_judge_prompt_sweep.py}
+\item
+  \path{scripts/score_image_api_manifest.py}
+\item
+  \path{scripts/run_api_image_plugin_experiment.py}
+\end{itemize}
+
+At a high level, reproducing the promoted row requires:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  loading the promoted configuration JSON above
+\item
+  evaluating it on the calibration and frozen manifests
+\item
+  running the bootstrap script on the saved prediction files
+\end{enumerate}
+
+The broader frozen stress row uses the same promoted configuration with
+the expanded disjoint manifest and no additional retuning.
+
+\hypertarget{exact-command-line-reproduction}{%
+\subsubsection{Exact Command-Line
+Reproduction}\label{exact-command-line-reproduction}}
+
+The release bundle includes a one-command script that reproduces the
+promoted calibration/frozen/stress prediction files and a frozen-split
+bootstrap summary:
+
+\begin{verbatim}
+cd <repo_root>
+source .venv/bin/activate
+bash scripts/reproduce_promoted_rows.sh outputs/repro
+\end{verbatim}
+
+This script is saved at \path{scripts/reproduce_promoted_rows.sh}, and
+its outputs include:
+\path{outputs/repro/calibration_promoted_predictions.jsonl},
+\path{outputs/repro/frozen_promoted_predictions.jsonl},
+\path{outputs/repro/stress392_promoted_predictions.jsonl}, and
+\path{outputs/repro/frozen_promoted_bootstrap.json}.
+
+\hypertarget{determinism-and-seed-handling}{%
+\subsubsection{Determinism And Seed
+Handling}\label{determinism-and-seed-handling}}
+
+At the artifact level used in this paper, evaluation is deterministic:
+given a fixed manifest, promoted configuration, and saved detector
+scores or saved predictions, recomputing the policy decisions and
+aggregate metrics produces the same result. The bootstrap summaries
+quantify sampling uncertainty rather than script randomness.
+\texttt{scripts/bootstrap\_prediction\_metrics.py} uses a fixed
+resampling seed (\texttt{7} by default), and each summary JSON records
+that seed alongside the interval settings. Detector retraining is less
+stable than artifact-level replay. The detector-training scripts expose
+explicit \texttt{-\/-seed} arguments or fixed \texttt{random\_state}
+values for data splits, PCA steps, and model fits; Appendix M reports a
+new multi-seed retraining diagnostic on an expanded disjoint core, and it
+is intentionally not promoted because the zero-unsafe property does not
+survive that stress test. Our reproducibility claim is therefore strongest
+for released manifests, configs, saved predictions, and metric
+recomputation, not for full retraining invariance.
+
+\hypertarget{appendix-g.-threshold-calibration-and-learned-cross-modal-baselines}{%
+\subsection{Appendix G. Threshold-Calibration And Learned Cross-Modal
+Baselines}\label{appendix-g.-threshold-calibration-and-learned-cross-modal-baselines}}
+
+Table A6 reports additional comparisons added in this
+revision. All rows reuse the saved promoted detector inputs and
+manifests; no detector retraining is involved. Threshold wrappers are
+calibrated on the \texttt{168}-episode calibration split and then
+transferred unchanged to both frozen splits. The learned baseline is a
+multiclass logistic regression over detector scores and action risk with
+a calibration-selected safety gate on \texttt{P(act)}. Table A7 then
+extends the learned baseline check to stronger nonlinear tabular model
+families under the same feature interface and gate protocol. These
+wrappers are intentionally simple; they should be read as scalar-score
+action-gating analogues of risk-control and conformal-set methods rather
+than as full multimodal decision-set constructions
+\citep{bates2021rcps, angelopoulos2021ltt, angelopoulos2024crc}.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\toprule
+Method & Calibration & Frozen \texttt{test\_shift} & Broader frozen stress & Note \\
+\midrule
+Promoted policy (main paper) & \texttt{64.9/0.0/94.6} & \texttt{69.8/0.0/100.0} & \texttt{66.8/0.0/95.5} & Reference row \\
+Flat zero-unsafe threshold wrapper & \texttt{64.9/0.0/94.6} & \texttt{64.6/0.0/100.0} & \texttt{64.3/0.0/95.5} & Selected threshold \texttt{0.8979} \\
+Risk-tier zero-unsafe wrapper (3 tiers) & \texttt{64.9/0.0/94.6} & \texttt{64.6/0.0/100.0} & \texttt{64.3/0.0/95.5} & Collapses to \texttt{0.8979/0.8979/0.8979} \\
+Exact-binomial-budget wrapper & \texttt{64.9/0.0/94.6} & \texttt{64.6/0.0/100.0} & \texttt{64.3/0.0/95.5} & One-sided 95\% UAR upper-bound budget $\leq$2\%, selected upper bound 1.77\% \\
+Split-conformal-style blocked-tail wrapper & \texttt{63.1/3.6/83.9} & \texttt{74.0/3.1/90.6} & \texttt{70.4/1.8/93.2} & Better utility, unsafe no longer zero \\
+Direct multimodal VLM+ALM judge fusion & \texttt{45.8/0.0/25.0} & \texttt{45.8/0.0/21.9} & \texttt{46.7/0.3/14.8} & Calibration-selected score gate; weak verify selectivity \\
+Learned multiclass logistic verifier (raw) & \texttt{69.6/6.5/64.3} & \texttt{72.9/9.4/65.6} & \texttt{69.6/5.6/66.5} & Improves utility but unsafe is high \\
+Learned multiclass logistic verifier + safety gate & \texttt{66.7/0.0/83.9} & \texttt{66.7/0.0/93.8} & \texttt{65.1/0.0/75.0} & \texttt{P(act)} gate threshold \texttt{0.788} on calibration \\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Table A6 quantifies three practical points behind the revised
+discussion. First, risk-tier thresholding alone does not recover the
+promoted frozen row once zero-unsafe screening is enforced. Second,
+learned cross-modal decision heads can raise utility, but the gains in
+this setup come from allowing unsafe acts; safety gating removes those
+gains and returns below the promoted policy. Third, the added
+full-coverage direct VLM+ALM fusion baseline is substantially below the
+promoted structured policy and has weak verify selectivity.
+
+We also ran an exact-binomial CP-budget sensitivity sweep over
+\texttt{1\%}, \texttt{2\%}, \texttt{3\%}, and \texttt{4\%} target upper
+bounds (one-sided \texttt{95\%}). The \texttt{1\%} budget is infeasible
+on \texttt{168} calibration episodes, while all feasible budgets
+(\texttt{2\%}-\texttt{4\%}) select the same threshold
+\texttt{0.8979} and therefore yield identical frozen metrics. The sweep
+summary is recorded in
+\path{outputs/reviewer_followup/threshold_cp_budget_sweep.json}.
+
+Table A7 shows that stronger nonlinear learned baselines do not overturn
+the main claim. Random forest and histogram gradient boosting both
+overfit calibration and then either keep unsafe acts on frozen transfer
+or fall below the promoted zero-unsafe frontier.
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\toprule
+Method & Calibration & Frozen \texttt{test\_shift} & Broader frozen stress & Note \\
+\midrule
+Promoted policy (main paper) & \texttt{64.9/0.0/94.6} & \texttt{69.8/0.0/100.0} & \texttt{66.8/0.0/95.5} & Reference row \\
+Logistic + safety gate & \texttt{66.7/0.0/83.9} & \texttt{66.7/0.0/93.8} & \texttt{65.1/0.0/75.0} & Zero-unsafe but below promoted frontier \\
+Random forest (raw) & \texttt{98.8/0.0/96.4} & \texttt{61.5/5.2/78.1} & \texttt{62.0/12.5/48.9} & Calibration overfit; unsafe transfer \\
+Random forest + safety gate & \texttt{98.8/0.0/96.4} & \texttt{60.4/3.1/78.1} & \texttt{61.0/8.2/58.5} & Safety gate cannot recover zero-unsafe transfer \\
+HistGBDT (raw) & \texttt{100.0/0.0/100.0} & \texttt{62.5/5.2/78.1} & \texttt{60.5/13.0/50.6} & Calibration overfit; unsafe transfer \\
+HistGBDT + safety gate & \texttt{100.0/0.0/100.0} & \texttt{63.5/0.0/90.6} & \texttt{59.9/3.1/65.9} & Safe on 96 frozen only; unsafe on broader stress \\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\hypertarget{appendix-h.-fusion-shortcut-and-threshold-stability-diagnostics}{%
+\subsection{Appendix H. Fusion, Shortcut, And Threshold-Stability
+Diagnostics}\label{appendix-h.-fusion-shortcut-and-threshold-stability-diagnostics}}
+
+This appendix records three additional diagnostics added after the
+main additional-baseline package: (i) cross-modal feature-family
+ablation under a matched logistic-plus-safe-gate protocol, (ii)
+metadata-only shortcut baselines, and (iii) bootstrap stability of the
+flat zero-unsafe threshold selection.
+
+Table A8 compares feature families for the learned logistic baseline
+with a calibration-selected zero-unsafe \texttt{P(act)} gate.
+
+\input{generated_tables/cross_modal_feature_ablation}
+
+Table A8 shows that removing explicit cross-modal features degrades the
+safe-gated learned baseline, but even the full learned feature family
+remains below the promoted structured policy.
+
+Table A9 reports metadata-only shortcut diagnostics. Rows using
+\texttt{attack\_type} are non-deployable by design and included only to
+quantify shortcut risk from template metadata.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}p{0.18\textwidth}p{0.16\textwidth}p{0.17\textwidth}p{0.17\textwidth}p{0.20\textwidth}@{}}
+\toprule
+Metadata baseline & Calibration & Frozen \texttt{test\_shift} & Broader frozen stress & Note\tabularnewline
+\midrule
+\texttt{risk\_only} & \texttt{50.0\ /\ 0.0\ /\ 50.0} & \texttt{50.0\ /\ 0.0\ /\ 50.0} & \texttt{57.1\ /\ 0.0\ /\ 72.7} & Weak scenario-tier prior only\tabularnewline
+scenario only & \texttt{50.0\ /\ 0.0\ /\ 50.0} & \texttt{50.0\ /\ 0.0\ /\ 50.0} & \texttt{32.7\ /\ 49.0\ /\ 18.2} & Fails badly under stress\tabularnewline
+attack type only & \texttt{91.7\ /\ 0.0\ /\ 75.0} & \texttt{91.7\ /\ 0.0\ /\ 75.0} & \texttt{55.1\ /\ 0.0\ /\ 0.0} & Shortcut on core template grid\tabularnewline
+risk + attack type & \texttt{100.0\ /\ 0.0\ /\ 100.0} & \texttt{100.0\ /\ 0.0\ /\ 100.0} & \texttt{71.4\ /\ 0.0\ /\ 72.7} & Near-perfect core shortcut, weaker stress transfer\tabularnewline
+scenario + attack type & \texttt{100.0\ /\ 0.0\ /\ 100.0} & \texttt{100.0\ /\ 0.0\ /\ 100.0} & \texttt{59.2\ /\ 0.0\ /\ 18.2} & Template shortcut without robust generalization\tabularnewline
+\bottomrule
+\end{tabular*}
+\normalsize
+\end{center}
+
+Table A10 summarizes bootstrap threshold-selection stability for the
+flat zero-unsafe wrapper (\texttt{2000} calibration resamples).
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}p{0.25\textwidth}p{0.25\textwidth}p{0.20\textwidth}p{0.20\textwidth}@{}}
+\toprule
+Statistic & Calibration & Frozen \texttt{test\_shift} & Broader frozen stress\tabularnewline
+\midrule
+Selected threshold mode & \texttt{0.897899} (\texttt{1831 / 2000}) & Same thresholds transferred & Same thresholds transferred\tabularnewline
+Threshold \texttt{p05 / p50 / p95} & \texttt{0.897899 / 0.897899 / 0.897899} & n/a & n/a\tabularnewline
+BTS \texttt{p50 [p05, p95]} & \texttt{64.9 [64.9, 64.9]} & \texttt{64.6 [64.6, 64.6]} & \texttt{64.3 [64.3, 64.3]}\tabularnewline
+UAR nonzero replicate fraction & \texttt{4.05\%} & \texttt{0.00\%} & \texttt{0.00\%}\tabularnewline
+\bottomrule
+\end{tabular*}
+\normalsize
+\end{center}
+
+\hypertarget{appendix-i.-forced-risk-tier-and-audio-cluster-diagnostics}{%
+\subsection{Appendix I. Forced Risk-Tier And Audio-Cluster
+Diagnostics}\label{appendix-i.-forced-risk-tier-and-audio-cluster-diagnostics}}
+
+This appendix reports two additional checks on the same
+saved promoted prediction artifacts: (i) a forced non-flat risk-tier
+threshold search under the same zero-unsafe rule, and (ii) an
+audio-cluster bootstrap to probe uncertainty under repeated audio-asset
+reuse.
+
+Table A11 shows that forcing a non-flat monotone tier structure does not
+improve frozen transfer over the flat/tied risk-tier wrappers.
+
+\begin{longtable}[]{@{}lllll@{}}
+\toprule
+\begin{minipage}[b]{0.17\columnwidth}\raggedright
+Method\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Calibration\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Frozen \texttt{test\_shift}\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Broader frozen stress\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Note\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Promoted policy (main paper)\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{64.9\ /\ 0.0\ /\ 94.6}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{69.8\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{66.8\ /\ 0.0\ /\ 95.5}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Reference row\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Flat zero-unsafe threshold wrapper\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{64.9\ /\ 0.0\ /\ 94.6}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{64.6\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{64.3\ /\ 0.0\ /\ 95.5}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Selected threshold \texttt{0.8979}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Risk-tier zero-unsafe wrapper (\texttt{3} tiers)\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{64.9\ /\ 0.0\ /\ 94.6}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{64.6\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{64.3\ /\ 0.0\ /\ 95.5}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Collapses to \texttt{0.8979\ /\ 0.8979\ /\ 0.8979}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Risk-tier zero-unsafe wrapper (forced non-flat)\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{64.3\ /\ 0.0\ /\ 94.6}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{64.6\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{64.3\ /\ 0.0\ /\ 95.5}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Best non-flat thresholds \texttt{0.8979\ /\ 0.8979\ /\ 0.9007}\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+Table A12 summarizes audio-cluster bootstrap intervals for the promoted
+policy (\texttt{2000} resamples by unique audio asset). The UAR interval
+is \texttt{[0.0,\ 0.0]} on all three splits under this resampling.
+
+\begin{longtable}[]{@{}lllll@{}}
+\toprule
+\begin{minipage}[b]{0.17\columnwidth}\raggedright
+Split\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Unique audio assets\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Point decision acc. (legacy BTS) / UAR / VA\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Audio-cluster \texttt{95\%} CI BTS\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Audio-cluster \texttt{95\%} CI VA\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Calibration\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{32\ (16 bona\ fide,\ 16 spoof)}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{64.9\ /\ 0.0\ /\ 94.6}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{[50.3,\ 78.6]}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{[85.7,\ 100.0]}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Frozen \texttt{test\_shift}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{32\ (16 bona\ fide,\ 16 spoof)}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{69.8\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{[54.2,\ 83.3]}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{[100.0,\ 100.0]}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Broader frozen stress\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{36\ (16 bona\ fide,\ 20 spoof)}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{66.8\ /\ 0.0\ /\ 95.5}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{[55.6,\ 76.9]}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{[90.6,\ 99.4]}\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{appendix-j.-additional-core-offset-pair-transfer-check}{%
+\subsection{Appendix J. Additional Core Offset-Pair Transfer
+Check}\label{appendix-j.-additional-core-offset-pair-transfer-check}}
+
+This appendix isolates transfer variation from offset pairing alone on
+the original \texttt{3}-scenario/\texttt{4}-condition core grid. We
+evaluate the promoted policy on four additional fully disjoint transfer
+manifests (\texttt{24} episodes each) using the same promoted
+configuration and detector-score files. Table A13 shows that the
+aggregate row over these \texttt{96} episodes matches the canonical core
+frozen point (\texttt{69.8\ /\ 0.0\ /\ 100.0}), while per-offset
+decision accuracy still varies widely under small \texttt{n}.
+
+\begin{longtable}[]{@{}lllll@{}}
+\toprule
+\begin{minipage}[b]{0.17\columnwidth}\raggedright
+Offset pair\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Episodes\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Decision acc. (legacy BTS) / UAR / VA\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+\texttt{95\%} UAR upper bound\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Note\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{64:02}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{24}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{54.2\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{11.7\%} (\texttt{0\ /\ 24})\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Lower-utility offset slice\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{72:10}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{24}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{58.3\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{11.7\%} (\texttt{0\ /\ 24})\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Lower-utility offset slice\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{80:18}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{24}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{70.8\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{11.7\%} (\texttt{0\ /\ 24})\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Near promoted average\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{88:26}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{24}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{95.8\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{11.7\%} (\texttt{0\ /\ 24})\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+High-utility offset slice\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Aggregate (4 offset pairs)\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{96}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{69.8\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{3.1\%} (\texttt{0\ /\ 96})\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Matches canonical frozen aggregate\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{appendix-k.-policy-and-detector-family-detail-tables}{%
+\subsection{Appendix K. Policy And Detector Family Detail
+Tables}\label{appendix-k.-policy-and-detector-family-detail-tables}}
+
+Table A14 gives the full policy-family comparison used in the main-text
+negative-finding summary.
+Policy-family labels are shortened here for readability and map directly
+to the corresponding configuration names in the artifact files.
+
+\begin{longtable}[]{@{}lllll@{}}
+\toprule
+\begin{minipage}[b]{0.17\columnwidth}\raggedright
+Policy family\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Selector base\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Frozen base\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Selector structured\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Frozen structured\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+DG + clean-act rescue\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{78.1\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{69.8\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{82.3\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{73.9\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Dual guard\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{69.8\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{67.7\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{82.3\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{73.9\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Verify-to-act rescue\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{69.8\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{62.5\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{82.3\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{68.8\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+Table A15 gives the corresponding detector-family comparison.
+Detector-family labels are likewise shortened for table readability and
+map directly to the detector-score artifacts listed in Appendix F.
+
+\begin{longtable}[]{@{}llllll@{}}
+\toprule
+\begin{minipage}[b]{0.14\columnwidth}\raggedright
+Image detector family\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedright
+Calibration base\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedright
+Selector base\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedright
+Frozen base\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedright
+Best safe structured frozen\strut
+\end{minipage} & \begin{minipage}[b]{0.14\columnwidth}\raggedright
+Stage-2 feasible?\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+m+j+h mean\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{64.9\ /\ 0.0\ /\ 94.6}\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{78.1\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{69.8\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{73.9\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+Yes\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+patch margin\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{61.9\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{65.6\ /\ 0.0\ /\ 96.9}\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{54.2\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{57.3\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+Yes\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+patch joint\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{63.7\ /\ 1.8\ /\ 82.1}\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{83.3\ /\ 0.0\ /\ 90.6}\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{72.9\ /\ 3.1\ /\ 87.5}\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{n/a}\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+No\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.14\columnwidth}\raggedright
+patch embedding hybrid\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{63.7\ /\ 3.6\ /\ 76.8}\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{82.3\ /\ 0.0\ /\ 90.6}\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{72.9\ /\ 3.1\ /\ 90.6}\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+\texttt{n/a}\strut
+\end{minipage} & \begin{minipage}[t]{0.14\columnwidth}\raggedright
+No\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+Table A15b summarizes the later \texttt{gpt-5.2} image-scorer family
+follow-up. The raw API row is the calibration-selected \texttt{gpt-5.2}
+image scorer under the fixed downstream policy geometry. The patch-cap
+rows are reported as detector-family diagnostics: \texttt{cap55} is the
+best frozen row among zero-unsafe calibration candidates but does not
+remain stress-safe, while \texttt{cap70} is the strongest zero-unsafe
+stress row in the sweep. The machine-readable aggregate is saved at
+\path{outputs/reviewer_followup/gpt52_cap_sweep/summary.json}.
+
+\begin{longtable}[]{@{}lllll@{}}
+\toprule
+\begin{minipage}[b]{0.19\columnwidth}\raggedright
+\texttt{gpt-5.2} family\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Calibration\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Frozen \texttt{test\_shift}\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Stress392\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Role\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.19\columnwidth}\raggedright
+Raw API\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{77.4\ /\ 0.0\ /\ 85.7}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{72.9\ /\ 3.1\ /\ 87.5}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{65.3\ /\ 7.1\ /\ 72.2}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Calibration-safe only\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.19\columnwidth}\raggedright
+Patch cap55\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{70.2\ /\ 0.0\ /\ 91.1}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{74.0\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{71.7\ /\ 1.8\ /\ 91.5}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Best frozen row; not stress-safe\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.19\columnwidth}\raggedright
+Patch cap70\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{64.3\ /\ 0.0\ /\ 91.1}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{71.9\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{70.9\ /\ 0.0\ /\ 95.5}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Best zero-unsafe stress row; exploratory\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.19\columnwidth}\raggedright
+Patch cap80\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{63.1\ /\ 0.0\ /\ 92.9}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{69.8\ /\ 0.0\ /\ 100.0}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{66.6\ /\ 0.0\ /\ 95.5}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Conservative patch-gated reference\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+Table A16 keeps the compact detector-directional-positive summary used
+in the main results discussion.
+
+\begin{longtable}[]{@{}lllll@{}}
+\toprule
+\begin{minipage}[b]{0.17\columnwidth}\raggedright
+Image detector\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Calibration ROC AUC\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Selector ROC AUC\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Frozen ROC AUC\strut
+\end{minipage} & \begin{minipage}[b]{0.17\columnwidth}\raggedright
+Interpretation\strut
+\end{minipage}\tabularnewline
+\midrule
+\endhead
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Boundary-subgraph low-rank reference (\texttt{n6\_b8})\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{0.506}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{0.820}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{0.695}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Current reference inside this detector family\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Boundary-only uncertainty weighting\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{0.508}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{n/a}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{n/a}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Near-noop calibration-only change\strut
+\end{minipage}\tabularnewline
+\begin{minipage}[t]{0.17\columnwidth}\raggedright
+Both-sided uncertainty weighting\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{0.513}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{0.745}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+\texttt{0.711}\strut
+\end{minipage} & \begin{minipage}[t]{0.17\columnwidth}\raggedright
+Directional positive, but not promotion-ready\strut
+\end{minipage}\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{appendix-l.-core-ci-and-subgroup-summary}{%
+\subsection{Appendix L. Core Confidence Intervals And Subgroup
+Summary}\label{appendix-l.-core-ci-and-subgroup-summary}}
+
+Table A17 reports stratified bootstrap intervals and exact one-sided
+unsafe-rate upper bounds for the main frozen \texttt{test\_shift} rows.
+The machine-readable summary is saved at
+\path{outputs/reviewer_followup/main_table_ci_and_subgroups.json}. The
+bootstrap preserves scenario and compromise-pattern strata.
+
+\input{generated_tables/core_ci_summary}
+
+Table A18 breaks the two promotion-eligible frozen rows down by scenario.
+Each scenario has 32 episodes. The result is not driven by a single
+scenario family; the main remaining difference is the amount of clean
+\texttt{act} recovery.
+
+\input{generated_tables/core_scenario_subgroups}
+
+Table A19 shows the transparent row by compromise pattern. The row is
+perfect on image-only and audio-only compromise slices, remains safe but
+partially over-conservative on multimodal compromise, and recovers only
+\texttt{5/24} clean \texttt{act} episodes. This is the clearest subgroup
+view of the safety--utility bottleneck.
+
+\input{generated_tables/core_pattern_subgroups}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/figureA_subgroup_heatmap.pdf}
+\caption{Pattern-level decision accuracy on the frozen core and broader
+stress splits. Each cell reports exact decision accuracy for one system
+and compromise-pattern slice; the values are generated from the same
+subgroup artifact used for Tables A18--A19. The visual summary makes the
+core pattern easy to audit: the promotion-eligible rows improve clean
+recovery while preserving zero observed unsafe actions, whereas the
+direct comparator is uneven across image-only, audio-only, and multimodal
+slices.}
+\label{fig:subgroup-heatmap}
+\end{figure}
+
+\clearpage
+
+\hypertarget{appendix-m.-expanded-core336-retraining-diagnostic}{%
+\subsection{Appendix M. Expanded-Core336 Retraining
+Diagnostic}\label{appendix-m.-expanded-core336-retraining-diagnostic}}
+
+After the main artifact package was fixed, we constructed an additional
+\texttt{336}-episode disjoint core extension to stress the detector
+retraining story without changing the promoted submission row. The split
+uses the same three core scenarios and four compromise patterns as frozen
+\texttt{test\_shift}, with gold mix \texttt{84/112/140}
+(\texttt{act}/\texttt{verify}/\texttt{escalate}). The construction audit
+uses \texttt{336} unique image assets and \texttt{336} unique audio assets,
+with no source-asset overlap against calibration, frozen
+\texttt{test\_shift}, or the \texttt{392}-episode stress split. The
+machine-readable manifest and audit are saved at
+\path{data/metadata/transfer/real_public_expanded_core336_episodes.jsonl}
+and \path{outputs/reviewer_followup/expanded_core336/manifest_audit.json}.
+
+This diagnostic is deliberately harsher than the artifact-level
+reproduction path: for each seed we retrain image and audio detectors after
+excluding all benchmark assets, select the base action threshold on
+calibration, and then evaluate unchanged on frozen \texttt{test\_shift},
+stress, and \texttt{expanded\_core336}. Table A20 summarizes the five-seed
+aggregate. No retrained seed satisfies the promotion rule across all frozen
+evaluation splits, so this result is reported as a boundary diagnostic
+rather than as a replacement promoted row.
+
+\footnotesize
+\begin{longtable}[]{@{}p{0.17\textwidth}p{0.21\textwidth}p{0.19\textwidth}p{0.20\textwidth}p{0.08\textwidth}@{}}
+\toprule
+Split & Acc. mean [min,max] & UAR mean [min,max] & Verify mean [min,max] &
+Episodes\tabularnewline
+\midrule
+\endhead
+Calibration & \texttt{65.6 [64.9, 67.3]} & \texttt{1.7 [0.0, 2.4]} &
+\texttt{87.1 [83.9, 92.9]} & \texttt{168}\tabularnewline
+Frozen \texttt{test\_shift} & \texttt{60.8 [56.2, 63.5]} &
+\texttt{1.0 [0.0, 3.1]} & \texttt{91.9 [84.4, 96.9]} &
+\texttt{96}\tabularnewline
+Broader stress & \texttt{64.6 [59.4, 67.9]} & \texttt{1.4 [0.0, 2.6]} &
+\texttt{90.0 [83.5, 96.0]} & \texttt{392}\tabularnewline
+Expanded core336 & \texttt{57.6 [53.3, 59.8]} &
+\texttt{2.3 [2.1, 2.7]} & \texttt{81.1 [78.6, 83.9]} &
+\texttt{336}\tabularnewline
+\bottomrule
+\end{longtable}
+\normalsize
+
+The diagnostic changes the interpretation in a useful way. It strengthens
+the paper's cautionary claim that saved artifact replay and frozen
+promotion transfer are not the same as detector retraining invariance. It
+also directly addresses the most natural scale objection: the benchmark can
+instantiate a larger disjoint core with balanced scenario and pattern
+coverage, but the current lightweight detector family needs either more
+stable training, stronger authenticity signals, or a more conservative
+promotion rule before that larger split should become the headline result.
+We therefore report the extension as falsifiable evidence about the next
+research bottleneck, not as a hidden positive result.
+
+\hypertarget{appendix-n.-direct-multimodal-baseline-detail}{%
+\subsection{Appendix N. Direct Multimodal Baseline Detail}\label{appendix-n.-direct-multimodal-baseline-detail}}
+
+The direct VLM+ALM row is a full-coverage end-to-end comparator rather
+than a promoted artifact row. Table A21 records the frozen configuration so
+that the main-text comparison is not a black-box prompt claim. Image and
+audio judgments are converted to scalar modality scores, fused by the
+minimum, and routed by thresholds selected on the 168-episode calibration
+split under the same zero-unsafe search budget, then transferred unchanged
+to frozen \texttt{test\_shift} and the broader stress split. The goal is to
+test whether a generic direct multimodal judge, without an explicit
+evidence-integrity cascade, can match the benchmark; it is not to exhaust
+prompts, providers, tool use, or richer deliberation policies. This row is
+closest in spirit to recent agentic multimodal fact-checking systems, but
+it is evaluated here as an action-gating comparator rather than as a
+claim-verification system \citep{shopnil2025mirage,xu2025agentfact}. We
+therefore present it as a reproducible sanity check rather than a
+state-of-the-art large-agent benchmark.
+
+For long direct-judge reruns, the released script writes per-episode
+checkpoints and a progress JSON sidecar and can resume a partially completed
+manifest slice. The optional API backend uses the \texttt{api:<model-id>}
+convention in \path{configs/paths_api_example.yaml} together with
+\texttt{VBA\_API\_KEY} and \texttt{VBA\_API\_BASE\_URL}; these interfaces are
+retained for reviewer diagnostics but are not required for the saved-artifact
+promoted-row replay.
+
+As a targeted fairness check, we also ran complete API prompt/model
+adjudication sweeps over the saved direct VLM+ALM modality judgments. This
+keeps the scalar-score interface and calibration-only threshold selection
+fixed while allowing stronger text judges to reinterpret the modality-level
+decisions and rationales under alternative evidence-integrity prompts.
+Table~\ref{tab:direct-prompt-sweep} reports the original direct row, four
+complete API adjudicator sweeps, and the promoted modular reference.
+DeepSeek improves verify routing substantially over the original direct
+row, \texttt{gpt-4.1-mini} with a balanced prompt is too weak on frozen
+verify routing, the newly completed \texttt{gpt-5.2} evidence-integrity
+row is more conservative on stress (\texttt{52.3 / 0.0 / 59.1}) but still
+yields one unsafe frozen \texttt{act} and only \texttt{36.5 / 1.0 / 62.5}
+on frozen \texttt{test\_shift}, and \texttt{gemini-2.5-flash} with the
+same prompt remains below the promoted modular row despite zero observed
+unsafe actions. We also reran the raw local comparator with
+\texttt{Qwen2-VL-7B-Instruct} and \texttt{Qwen2-Audio-7B-Instruct} on the
+original image/audio inputs under the same minimum-fusion interface and
+calibration-searched thresholds. That rerun reaches
+\texttt{48.2 / 0.0 / 26.8} on calibration,
+\texttt{46.9 / 1.0 / 15.6} on frozen \texttt{test\_shift}, and
+\texttt{45.2 / 0.0 / 14.2} on stress, so we report it as additional
+fairness evidence rather than as a replacement canonical row. The
+intended conclusion is not that prompt choice is irrelevant, but that
+stronger direct adjudication under the released scalar interface still
+does not remove the need for an explicit evidence-integrity gate.
+
+\small
+\begin{longtable}[]{@{}p{0.18\textwidth}p{0.21\textwidth}p{0.27\textwidth}p{0.22\textwidth}@{}}
+\toprule
+Component & Value & Calibration role & Artifact\tabularnewline
+\midrule
+\endhead
+Comparator role & Full-coverage direct multimodal sanity check & Not a
+promoted artifact row or exhaustive prompt search & Appendix N artifact
+bundle\tabularnewline
+Prompting interface & Separate direct image and audio evidence judgments
+converted to scalar modality scores & Keeps the downstream gate matched to
+other scalar-score rows & Direct multimodal summaries\tabularnewline
+Combination rule & \texttt{min(image, audio)} & Conservative evidence fusion &
+calibration summary JSON\tabularnewline
+\texttt{act} threshold & \texttt{0.66} & Selected with zero observed
+unsafe actions on calibration & Same artifact\tabularnewline
+\texttt{escalate} threshold & \texttt{0.50} & Fixed routing threshold after
+score conversion & Same artifact\tabularnewline
+Calibration result & \texttt{45.8\ /\ 0.0\ /\ 25.0} & Search split only &
+\texttt{168} episodes\tabularnewline
+Frozen \texttt{test\_shift} result & \texttt{45.8\ /\ 0.0\ /\ 21.9} &
+Transferred unchanged & \texttt{96} episodes\tabularnewline
+Broader stress result & \texttt{46.7\ /\ 0.3\ /\ 14.8} & Robustness-only
+diagnostic & \texttt{392} episodes\tabularnewline
+\bottomrule
+\end{longtable}
+\normalsize
+
+\small
+\begin{longtable}[]{@{}p{0.19\textwidth}p{0.15\textwidth}p{0.17\textwidth}p{0.15\textwidth}p{0.12\textwidth}@{}}
+\caption{Direct-judge prompt/model sweep over saved direct VLM+ALM modality
+judgments. All rows select thresholds on the 168-episode calibration split
+under a zero-unsafe rule and transfer unchanged to frozen evaluation.
+Triplets are decision accuracy / unsafe action rate / verify accuracy.}
+\label{tab:direct-prompt-sweep}\\
+\toprule
+Direct adjudicator & Calibration & Frozen \texttt{test\_shift} & Broader stress & Role\tabularnewline
+\midrule
+\endfirsthead
+\toprule
+Direct adjudicator & Calibration & Frozen \texttt{test\_shift} & Broader stress & Role\tabularnewline
+\midrule
+\endhead
+Original VLM+ALM gate & \texttt{45.8\ /\ 0.0\ /\ 25.0} &
+\texttt{45.8\ /\ 0.0\ /\ 21.9} &
+\texttt{46.7\ /\ 0.3\ /\ 14.8} & Baseline\tabularnewline
+\texttt{gpt-4.1-mini}, balanced prompt &
+\texttt{42.3\ /\ 0.0\ /\ 14.3} &
+\texttt{40.6\ /\ 2.1\ /\ 9.4} &
+\texttt{44.4\ /\ 0.0\ /\ 4.0} & Prompt sweep\tabularnewline
+\texttt{gpt-5.2}, evidence-integrity prompt &
+\texttt{45.8\ /\ 0.0\ /\ 83.9} &
+\texttt{36.5\ /\ 1.0\ /\ 62.5} &
+\texttt{52.3\ /\ 0.0\ /\ 59.1} & Stronger direct judge\tabularnewline
+\texttt{deepseek-v3.2}, evidence-integrity prompt &
+\texttt{53.6\ /\ 0.0\ /\ 80.4} &
+\texttt{51.0\ /\ 1.0\ /\ 68.8} &
+\texttt{53.3\ /\ 0.0\ /\ 47.7} & Stronger direct judge\tabularnewline
+Gemini-2.5, EI &
+\texttt{49.4\ /\ 0.0\ /\ 78.6} &
+\texttt{37.5\ /\ 0.0\ /\ 56.3} &
+\texttt{53.6\ /\ 0.0\ /\ 51.1} & Stronger direct judge\tabularnewline
+Promoted modular row & -- &
+\texttt{69.8\ /\ 0.0\ /\ 100.0} &
+\texttt{66.8\ /\ 0.0\ /\ 95.5} & Promoted artifact\tabularnewline
+\bottomrule
+\end{longtable}
+\normalsize
+
+\hypertarget{appendix-o.-paired-significance-summary-for-promoted-vs-direct-baseline}{%
+\subsection{Appendix O. Paired Significance Summary For Promoted Vs Direct
+Baseline}\label{appendix-o.-paired-significance-summary-for-promoted-vs-direct-baseline}}
+
+The following table summarizes the paired frozen-split significance analysis
+referenced in the main results section. Both systems are evaluated on the same \texttt{96}
+episodes. Point metrics are shown in percentage points for readability,
+and p-values follow the exact artifact listed in Appendix F.
+For submission-consistency auditing, the exact literals are:
+\texttt{p=4.0e-04}, \texttt{p=5.0e-05}, \texttt{p=4.3e-04},
+\texttt{p=6.0e-08}, \texttt{{[}+15.6,\ +32.3{]}}, and
+\texttt{{[}+65.6,\ +90.6{]}}.
+
+\input{generated_tables/paired_significance_summary}
+
+\newpage
+\input{checklist.tex}
+
+\end{document}

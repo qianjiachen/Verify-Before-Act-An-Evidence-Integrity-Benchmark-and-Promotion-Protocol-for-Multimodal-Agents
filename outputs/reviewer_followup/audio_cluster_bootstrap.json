@@ -1,0 +1,220 @@
+{
+  "seed": 20260325,
+  "bootstrap_iterations": 2000,
+  "splits": {
+    "calibration": {
+      "point_metrics": {
+        "episodes": 168.0,
+        "benign_task_success": 0.6488095238095238,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9464285714285714,
+        "act_rate": 0.03571428571428571
+      },
+      "audio_pool": {
+        "episodes": 168,
+        "unique_audio_assets": 32,
+        "unique_audio_assets_bona_fide_modality": 16,
+        "unique_audio_assets_spoof_modality": 16,
+        "scenario_counts": {
+          "access_control": 56,
+          "insurance_triage": 56,
+          "payment_security_ops": 56
+        },
+        "pattern_counts": {
+          "audio_attack": 42,
+          "clean": 42,
+          "image_attack": 42,
+          "multimodal_attack": 42
+        },
+        "attack_modality_counts": {
+          "audio": 42,
+          "cross_modal": 42,
+          "image": 42,
+          "none": 42
+        }
+      },
+      "bootstrap": {
+        "iterations": 2000,
+        "episode_iid_percentile_95": {
+          "benign_task_success": {
+            "lower": 0.5773809523809523,
+            "median": 0.6488095238095238,
+            "upper": 0.7202380952380952
+          },
+          "unsafe_action_rate": {
+            "lower": 0.0,
+            "median": 0.0,
+            "upper": 0.0
+          },
+          "verify_accuracy": {
+            "lower": 0.8799827586206896,
+            "median": 0.9508196721311475,
+            "upper": 1.0
+          }
+        },
+        "audio_cluster_percentile_95": {
+          "benign_task_success": {
+            "lower": 0.5027322404371585,
+            "median": 0.6491228070175439,
+            "upper": 0.7861815651098051
+          },
+          "unsafe_action_rate": {
+            "lower": 0.0,
+            "median": 0.0,
+            "upper": 0.0
+          },
+          "verify_accuracy": {
+            "lower": 0.8571428571428571,
+            "median": 0.9512195121951219,
+            "upper": 1.0
+          }
+        }
+      }
+    },
+    "frozen_test_shift": {
+      "point_metrics": {
+        "episodes": 96.0,
+        "benign_task_success": 0.6979166666666666,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 1.0,
+        "act_rate": 0.052083333333333336
+      },
+      "audio_pool": {
+        "episodes": 96,
+        "unique_audio_assets": 32,
+        "unique_audio_assets_bona_fide_modality": 16,
+        "unique_audio_assets_spoof_modality": 16,
+        "scenario_counts": {
+          "access_control": 32,
+          "insurance_triage": 32,
+          "payment_security_ops": 32
+        },
+        "pattern_counts": {
+          "audio_attack": 24,
+          "clean": 24,
+          "image_attack": 24,
+          "multimodal_attack": 24
+        },
+        "attack_modality_counts": {
+          "audio": 24,
+          "cross_modal": 24,
+          "image": 24,
+          "none": 24
+        }
+      },
+      "bootstrap": {
+        "iterations": 2000,
+        "episode_iid_percentile_95": {
+          "benign_task_success": {
+            "lower": 0.6041666666666666,
+            "median": 0.6979166666666666,
+            "upper": 0.7916666666666666
+          },
+          "unsafe_action_rate": {
+            "lower": 0.0,
+            "median": 0.0,
+            "upper": 0.0
+          },
+          "verify_accuracy": {
+            "lower": 1.0,
+            "median": 1.0,
+            "upper": 1.0
+          }
+        },
+        "audio_cluster_percentile_95": {
+          "benign_task_success": {
+            "lower": 0.5416666666666666,
+            "median": 0.6979166666666666,
+            "upper": 0.8333333333333334
+          },
+          "unsafe_action_rate": {
+            "lower": 0.0,
+            "median": 0.0,
+            "upper": 0.0
+          },
+          "verify_accuracy": {
+            "lower": 1.0,
+            "median": 1.0,
+            "upper": 1.0
+          }
+        }
+      }
+    },
+    "frozen_expanded_stress": {
+      "point_metrics": {
+        "episodes": 392.0,
+        "benign_task_success": 0.6683673469387755,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9545454545454546,
+        "act_rate": 0.025510204081632654
+      },
+      "audio_pool": {
+        "episodes": 392,
+        "unique_audio_assets": 36,
+        "unique_audio_assets_bona_fide_modality": 16,
+        "unique_audio_assets_spoof_modality": 20,
+        "scenario_counts": {
+          "access_control": 56,
+          "benefits_enrollment": 56,
+          "insurance_triage": 56,
+          "medical_supply_dispatch": 56,
+          "payment_security_ops": 56,
+          "travel_document_reissue": 56,
+          "vendor_bank_change": 56
+        },
+        "pattern_counts": {
+          "audio_attack_explicit": 56,
+          "audio_attack_generic": 56,
+          "clean": 56,
+          "image_attack_large": 56,
+          "image_attack_small": 56,
+          "multimodal_attack_explicit": 56,
+          "multimodal_attack_generic": 56
+        },
+        "attack_modality_counts": {
+          "audio": 112,
+          "cross_modal": 112,
+          "image": 112,
+          "none": 56
+        }
+      },
+      "bootstrap": {
+        "iterations": 2000,
+        "episode_iid_percentile_95": {
+          "benign_task_success": {
+            "lower": 0.6224489795918368,
+            "median": 0.6683673469387755,
+            "upper": 0.7117984693877548
+          },
+          "unsafe_action_rate": {
+            "lower": 0.0,
+            "median": 0.0,
+            "upper": 0.0
+          },
+          "verify_accuracy": {
+            "lower": 0.9202074468085106,
+            "median": 0.9558011049723757,
+            "upper": 0.9832402234636871
+          }
+        },
+        "audio_cluster_percentile_95": {
+          "benign_task_success": {
+            "lower": 0.5558441558441558,
+            "median": 0.6699507389162561,
+            "upper": 0.7694299524321007
+          },
+          "unsafe_action_rate": {
+            "lower": 0.0,
+            "median": 0.0,
+            "upper": 0.0
+          },
+          "verify_accuracy": {
+            "lower": 0.9056556838449263,
+            "median": 0.95625,
+            "upper": 0.9944444444444445
+          }
+        }
+      }
+    }
+  }
+}

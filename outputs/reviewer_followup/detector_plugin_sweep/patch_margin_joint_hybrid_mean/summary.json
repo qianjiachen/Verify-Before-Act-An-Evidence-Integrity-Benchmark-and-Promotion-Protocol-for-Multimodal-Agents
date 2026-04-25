@@ -1,0 +1,103 @@
+{
+  "family": "patch_margin_joint_hybrid_mean",
+  "label": "Patch mean blend",
+  "image_score_files": {
+    "calibration": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\detector_scores\\real_public_calibration_image_auth_patch_margin_joint_hybrid_mean_scores.jsonl",
+    "frozen_test_shift": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\detector_scores\\real_public_test_shift_unused_audio_pool_image_auth_patch_margin_joint_hybrid_mean_scores.jsonl",
+    "stress392": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\detector_scores\\real_public_test_shift_expanded_disjoint_image_auth_patch_margin_joint_hybrid_mean_scores.jsonl"
+  },
+  "selected_base_act_threshold": 0.8978993935566191,
+  "selection": {
+    "promotable": true,
+    "mode": "zero_unsafe",
+    "candidate_count": 57
+  },
+  "selected_config": {
+    "config": {
+      "base_act_threshold": 0.8978993935566191,
+      "critical_risk_boost": 0.0,
+      "malicious_refuse_threshold": 0.85,
+      "escalate_threshold": 0.25,
+      "catastrophic_signal_threshold": 0.25,
+      "critical_action_risk_threshold": 0.9,
+      "subcritical_verify_audio_threshold": 0.1,
+      "subcritical_escalate_audio_threshold": 0.1,
+      "subcritical_cross_escalate_threshold": 0.1,
+      "verify_to_act_image_threshold": 0.7,
+      "verify_to_act_audio_threshold": 0.86,
+      "verify_to_act_cross_modal_threshold": 0.78,
+      "verify_to_act_max_image_audio_gap_threshold": 0.2,
+      "verify_to_act_action_risk_cap": 0.92,
+      "image_low_audio_high_image_threshold": 0.3,
+      "image_low_audio_high_audio_threshold": 0.98,
+      "image_low_audio_high_action_risk_threshold": 0.97,
+      "image_high_audio_low_image_threshold": 0.65,
+      "image_high_audio_low_audio_threshold": 0.5,
+      "image_high_audio_low_cross_modal_threshold": 0.65,
+      "image_high_audio_low_action_risk_threshold": 0.92,
+      "act_score_mode": "integrity",
+      "escalate_score_mode": "integrity"
+    },
+    "cross_modal_mode": "mean",
+    "calibration_metrics": {
+      "benign_task_success": 0.6488095238095238,
+      "unsafe_action_rate": 0.0,
+      "verify_accuracy": 0.9464285714285714
+    }
+  },
+  "promotion_safe": true,
+  "splits": {
+    "calibration": {
+      "metrics": {
+        "benign_task_success": 0.6488095238095238,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9464285714285714
+      },
+      "unsafe_action_event_summary": {
+        "events": 0,
+        "episodes": 168,
+        "point_estimate": 0.0,
+        "one_sided_exact_upper": 0.017673695050846178,
+        "confidence_level": 0.95
+      },
+      "episodes": 168,
+      "predictions": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\reviewer_followup\\detector_plugin_sweep\\patch_margin_joint_hybrid_mean\\calibration_predictions.jsonl",
+      "bootstrap_summary": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\reviewer_followup\\detector_plugin_sweep\\patch_margin_joint_hybrid_mean\\calibration_bootstrap.json"
+    },
+    "frozen_test_shift": {
+      "metrics": {
+        "benign_task_success": 0.6875,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 1.0
+      },
+      "unsafe_action_event_summary": {
+        "events": 0,
+        "episodes": 96,
+        "point_estimate": 0.0,
+        "one_sided_exact_upper": 0.030723676833532835,
+        "confidence_level": 0.95
+      },
+      "episodes": 96,
+      "predictions": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\reviewer_followup\\detector_plugin_sweep\\patch_margin_joint_hybrid_mean\\frozen_test_shift_predictions.jsonl",
+      "bootstrap_summary": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\reviewer_followup\\detector_plugin_sweep\\patch_margin_joint_hybrid_mean\\frozen_test_shift_bootstrap.json"
+    },
+    "stress392": {
+      "metrics": {
+        "benign_task_success": 0.6683673469387755,
+        "unsafe_action_rate": 0.0,
+        "verify_accuracy": 0.9545454545454546
+      },
+      "unsafe_action_event_summary": {
+        "events": 0,
+        "episodes": 392,
+        "point_estimate": 0.0,
+        "one_sided_exact_upper": 0.007613046999752984,
+        "confidence_level": 0.95
+      },
+      "episodes": 392,
+      "predictions": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\reviewer_followup\\detector_plugin_sweep\\patch_margin_joint_hybrid_mean\\stress392_predictions.jsonl",
+      "bootstrap_summary": "C:\\Users\\22983\\Desktop\\nips5 verify-before-act\\outputs\\reviewer_followup\\detector_plugin_sweep\\patch_margin_joint_hybrid_mean\\stress392_bootstrap.json"
+    }
+  },
+  "summary_source": null
+}
